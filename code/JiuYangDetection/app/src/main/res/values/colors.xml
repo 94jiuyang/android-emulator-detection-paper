@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 基础颜色 -->
+    <color name="primary">#1976D2</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#42A5F5</color>
+    <color name="accent">#FF5722</color>
+    
+    <!-- 背景颜色 -->
+    <color name="background_light">#F5F5F5</color>
+    <color name="background_white">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    
+    <!-- 文字颜色 -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    
+    <!-- 状态颜色 -->
+    <color name="success_green">#4CAF50</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="danger_red">#F44336</color>
+    <color name="info_blue">#2196F3</color>
+    
+    <!-- 检测层颜色 -->
+    <color name="app_layer_color">#4CAF50</color>
+    <color name="system_layer_color">#2196F3</color>
+    <color name="hardware_layer_color">#FF9800</color>
+    <color name="temporal_color">#00BCD4</color>
+    <color name="comprehensive_color">#9C27B0</color>
+    
+    <!-- 按钮颜色 -->
+    <color name="button_app_layer">#E8F5E9</color>
+    <color name="button_system_layer">#E3F2FD</color>
+    <color name="button_hardware_layer">#FFF3E0</color>
+    <color name="button_temporal">#E0F7FA</color>
+    <color name="button_comprehensive">#F3E5F5</color>
+    
+    <!-- 其他颜色 -->
+    <color name="divider">#E0E0E0</color>
+    <color name="ripple">#33000000</color>
+</resources>

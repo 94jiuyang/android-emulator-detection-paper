@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用主题 -->
+    <style name="Theme.EmulatorDetector" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+    </style>
+    
+    <!-- 检测按钮样式 -->
+    <style name="DetectionButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="iconTint">@color/text_primary</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">12dp</item>
+        <item name="backgroundTint">@color/card_background</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingVertical">12dp</item>
+    </style>
+    
+    <!-- 应用层检测按钮样式 -->
+    <style name="DetectionButton.AppLayer">
+        <item name="backgroundTint">@color/button_app_layer</item>
+        <item name="strokeColor">@color/app_layer_color</item>
+    </style>
+    
+    <!-- 系统层检测按钮样式 -->
+    <style name="DetectionButton.SystemLayer">
+        <item name="backgroundTint">@color/button_system_layer</item>
+        <item name="strokeColor">@color/system_layer_color</item>
+    </style>
+    
+    <!-- 硬件层检测按钮样式 -->
+    <style name="DetectionButton.HardwareLayer">
+        <item name="backgroundTint">@color/button_hardware_layer</item>
+        <item name="strokeColor">@color/hardware_layer_color</item>
+    </style>
+    
+    <!-- 使用痕迹时序检测按钮样式 -->
+    <style name="DetectionButton.Temporal">
+        <item name="backgroundTint">@color/button_temporal</item>
+        <item name="strokeColor">@color/temporal_color</item>
+    </style>
+    
+    <!-- 综合检测按钮样式 -->
+    <style name="DetectionButton.Comprehensive">
+        <item name="backgroundTint">@color/button_comprehensive</item>
+        <item name="strokeColor">@color/comprehensive_color</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    
+    <!-- 结果卡片样式 -->
+    <style name="ResultCard">
+        <item name="cardBackgroundColor">@color/card_background</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+    
+    <!-- 标题文本样式 -->
+    <style name="TextTitle">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    
+    <!-- 副标题文本样式 -->
+    <style name="TextSubtitle">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    
+    <!-- 正文文本样式 -->
+    <style name="TextBody">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+    
+    <!-- 提示文本样式 -->
+    <style name="TextHint">
+        <item name="android:textColor">@color/text_hint</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

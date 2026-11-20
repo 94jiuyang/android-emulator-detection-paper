@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用名称 -->
+    <string name="app_name">九阳模拟器检测</string>
+    <string name="subtitle">Android设备模拟器检测工具</string>
+    
+    <!-- 主界面状态 -->
+    <string name="status_ready">准备就绪，请选择检测类型</string>
+    <string name="status_detecting">正在执行…</string>
+    
+    <!-- 检测按钮文字 -->
+    <string name="btn_app_layer">📱 应用层检测</string>
+    <string name="btn_system_layer">⚙️ 系统层检测</string>
+    <string name="btn_hardware_layer">🔧 硬件层检测</string>
+    <string name="btn_temporal_trace">⏱️ 使用痕迹时序检测</string>
+    <string name="btn_comprehensive">🎯 综合检测</string>
+    
+    <!-- 底部提示 -->
+    <string name="footer_hint">支持30种检测方法，多维度识别模拟器</string>
+    
+    <!-- 结果页面 -->
+    <string name="result_title">检测结果</string>
+    <string name="statistics_title">检测统计</string>
+    <string name="details_title">详细结果</string>
+    
+    <!-- 判定结果 -->
+    <string name="result_emulator">检测到模拟器特征</string>
+    <string name="result_normal">未检测到明显模拟器特征</string>
+    
+    <!-- 按钮文字 -->
+    <string name="btn_back">返回</string>
+    <string name="btn_re_detect">重新检测</string>
+    
+    <!-- 对话框 -->
+    <string name="dialog_confirm">开始检测</string>
+    <string name="dialog_cancel">取消</string>
+    
+    <!-- 提示信息 -->
+    <string name="toast_detection_complete">检测完成</string>
+    <string name="toast_detection_failed">检测失败</string>
+    <string name="toast_back_hint">点击主界面的检测按钮重新检测</string>
+    
+    <!-- 检测时间 -->
+    <string name="detection_time_format">检测耗时: %d ms</string>
+    
+    <!-- 统计信息 -->
+    <string name="statistics_comprehensive">综合检测完成</string>
+    <string name="statistics_layer_format">%1$s: %2$d/%3$d 项阳性</string>
+    <string name="statistics_total_format">总计: %1$d/%2$d 项阳性 (%3$.1f%%)</string>
+    
+    <!-- 检测层名称 -->
+    <string name="layer_app">应用层</string>
+    <string name="layer_system">系统层</string>
+    <string name="layer_hardware">硬件层</string>
+    
+    <!-- 错误信息 -->
+    <string name="error_detection_failed">检测失败：%s</string>
+    <string name="error_result_parse">结果解析失败</string>
+</resources>

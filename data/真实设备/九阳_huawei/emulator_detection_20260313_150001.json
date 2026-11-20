@@ -1,0 +1,775 @@
+{
+ "device_info": {
+  "device_id": "emulator_HWANG_1773385201481",
+  "device_type": "真机",
+  "detection_time": "2026-03-13 15:00:01",
+  "android_version": "12"
+ },
+ "app_layer": {
+  "AutomatedInteraction": {
+   "result": false,
+   "data": {
+    "touchEventCount": 50,
+    "detectionMode": "full",
+    "coordinateDispersionThreshold": 200.0,
+    "coordinateDispersion": 409.58963,
+    "timeVarianceThreshold": 100.0,
+    "threshold": "时间方差 < 100.0 且 坐标分散度 < 200.0",
+    "timeVariance": 1513.4735
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "DebuggingEnvironment": {
+   "result": false,
+   "data": {
+    "hasXposed": false,
+    "hasFrida": false,
+    "tracerPid": "0",
+    "debuggerConnected": false,
+    "threshold": "检测到调试器连接、TracerPid非零或任何Hook框架",
+    "detectedItems": [],
+    "hasOtherHooks": false
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "InstallSourceAnomaly": {
+   "result": false,
+   "data": {
+    "installerPackageName": "com.android.packageinstaller",
+    "threshold": "安装来源为null、com.android.shell、cmd 或 包含模拟器相关关键字",
+    "detectedItems": []
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "UIEnvironmentAnomaly": {
+   "result": false,
+   "data": {
+    "isDeveloperOptionsEnabled": false,
+    "defaultSettingsCount": 1,
+    "isBrightnessDefault": true,
+    "isAdbEnabled": false,
+    "threshold": "默认设置项数量 >= 3",
+    "isTimeZoneDefault": false,
+    "isUsbDebuggingEnabled": false,
+    "detectedItems": [
+     "default_brightness"
+    ]
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "BehaviorAnomalies": {
+   "result": false,
+   "data": {
+    "isBatteryAnomalous": false,
+    "detectedCount": 0,
+    "isSimCardAnomalous": false,
+    "isTelephonyAnomalous": false,
+    "threshold": "检测到任何一项行为异常",
+    "isNetworkAnomalous": false,
+    "detectedItems": [],
+    "isNativeLibraryAnomalous": false
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "UsageProfileAnomaly": {
+   "result": false,
+   "contactCount": 53,
+   "smsCount": 2426,
+   "callCount": 2000,
+   "threshold": "根据具体检测规则判定",
+   "isEmulatorAppList": false,
+   "anomalyCount": 0
+  },
+  "DeviceConfigurationTraces": {
+   "result": false,
+   "data": {
+    "isDefaultRingtone": false,
+    "defaultConfigCount": 3,
+    "uptimeMillis": 51324965,
+    "isUsbStorageEnabled": false,
+    "uptimeHours": 14,
+    "timeZone": "Asia/Shanghai",
+    "isAutoBrightness": true,
+    "isDataRoamingOff": true,
+    "isNotProvisioned": false,
+    "threshold": "默认配置项数量 >= 4",
+    "detectedItems": [
+     "auto_brightness",
+     "data_roaming_off",
+     "short_uptime"
+    ],
+    "isDefaultTimeZone": false
+   },
+   "threshold": "根据具体检测规则判定"
+  }
+ },
+ "system_layer": {
+  "网络配置检测": {
+   "detectedCount": 0,
+   "macAddress": null,
+   "networkInterface": "dummy0",
+   "ipAddress": "192.168.43.1",
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "result": false
+  },
+  "系统时间检测": {
+   "detectedCount": 0,
+   "timezone": "Asia/Shanghai",
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "systemTime": 1773385191028,
+   "uptime": 51325118,
+   "result": false
+  },
+  "ADB调试检测": {
+   "detectedCount": 0,
+   "hasAdbdSocket": false,
+   "adbEnabled": false,
+   "threshold": "根据具体检测规则判定",
+   "usbDebuggingEnabled": false,
+   "detectedItems": [],
+   "canExecuteAdb": false,
+   "ro.debuggable": "0",
+   "result": false
+  },
+  "进程与服务检测": {
+   "detectedCount": 0,
+   "hasLibHoudini": false,
+   "hasEmulatorProcesses": false,
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "hasEmulatorLibs": false,
+   "result": false
+  },
+  "电话号码检测": {
+   "threshold": "根据具体检测规则判定",
+   "phoneNumber": "null",
+   "detectedItems": [],
+   "result": false
+  },
+  "文件与路径检测": {
+   "detectedCount": 0,
+   "detectedFiles": [],
+   "totalFilesChecked": 12,
+   "threshold": "根据具体检测规则判定",
+   "result": false
+  },
+  "已安装应用检测": {
+   "missingCommonApps": true,
+   "threshold": "根据具体检测规则判定",
+   "emulatorAppCount": 0,
+   "emulatorApps": [],
+   "result": true
+  },
+  "IMSI检测": {
+   "threshold": "根据具体检测规则判定",
+   "imsi": "null",
+   "detectedItems": [
+    "empty_imsi"
+   ],
+   "result": false
+  },
+  "TelephonyManager综合检测": {
+   "networkCountryIso": "cn",
+   "phoneType": "GSM",
+   "voiceMailNumber": "null",
+   "threshold": "根据具体检测规则判定",
+   "deviceSoftwareVersion": "21",
+   "detectedItems": [],
+   "isSmsCapable": true,
+   "detectedCount": 0,
+   "isVoiceCapable": true,
+   "simOperator": "46007",
+   "simOperatorName": "CMCC",
+   "networkOperatorName": "中国移动",
+   "result": false
+  },
+  "系统目录检测": {
+   "cpuInfoAnomaly": false,
+   "detectedCount": 0,
+   "powerSupplyAnomaly": false,
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "dataPartitionAnomaly": false,
+   "directoryStructureAnomaly": false,
+   "result": false
+  },
+  "系统属性检测": {
+   "propertyValues": "ro.build.model= | ro.product.brand=HUAWEI | ro.product.device=HWANG | ro.product.manufacturer=HUAWEI | ro.hardware=kirin985 | ro.bootloader=unknown | ro.build.fingerprint=HUAWEI/ANG-AN00/HWANG:12/HUAWEIANG-AN00/104.2.0.121C00:user/release-keys | ro.build.product=ANG | ro.product.name=ANG-AN00 | ro.build.description=ANG-AN00-user 104.2.0 HUAWEIANG-AN00 121-CHN-LGRP1 release-keys",
+   "threshold": "根据具体检测规则判定",
+   "detectedProperties": [],
+   "result": false
+  },
+  "Hook框架检测": {
+   "detectedCount": 1,
+   "threshold": "根据具体检测规则判定",
+   "detectedFrameworks": [
+    "Other"
+   ],
+   "result": true
+  },
+  "未对齐访问检测": {
+   "arraySize": 1048576,
+   "threshold": "根据具体检测规则判定",
+   "alignedTime": 250000,
+   "unalignedTime": 270833,
+   "iterations": 100000,
+   "ratio": 1.083332,
+   "result": false
+  },
+  "设备ID检测": {
+   "threshold": "根据具体检测规则判定",
+   "imsi": "null",
+   "deviceId": "null",
+   "detectedItems": [
+    "default_device_id",
+    "default_imsi"
+   ],
+   "result": true
+  },
+  "OpenGL渲染检测": {
+   "info": "OpenGL渲染检测需要Activity上下文，请在UI线程中调用具体实现",
+   "result": false,
+   "threshold": "根据具体检测规则判定"
+  },
+  "权限无关检测": {
+   "detectedCount": 0,
+   "propertyValues": {
+    "ro.build.type": "user",
+    "ro.build.tags": "release-keys",
+    "ro.build.description": "ANG-AN00-user 104.2.0 HUAWEIANG-AN00 121-CHN-LGRP1 release-keys",
+    "ro.build.user": "test",
+    "ro.build.host": "cn-west-hcd-5a-7d00ebdd11760498308023-788dd7b8f-zhcjn"
+   },
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "result": false
+  },
+  "上下文切换检测": {
+   "finalLockValue": 0,
+   "threshold": "根据具体检测规则判定",
+   "timeout": 3000,
+   "elapsedTime": 10,
+   "result": false
+  }
+ },
+ "hardware_layer": {
+  "网络硬件检测": {
+   "interfaceCount": 6,
+   "threshold": "根据具体检测规则判定",
+   "hasWifiInterface": true,
+   "virtualMacCount": 0,
+   "hasEmulatorInterface": false,
+   "result": false
+  },
+  "压力传感器检测": {
+   "threshold": "根据具体检测规则判定",
+   "hasPressureSensor": false,
+   "result": true
+  },
+  "GPS位置检测": {
+   "sampleCount": 0,
+   "threshold": "根据具体检测规则判定",
+   "result": true
+  },
+  "电源状态检测": {
+   "allLevelsSame": false,
+   "batteryLevels": [
+    55
+   ],
+   "batteryLevelCount": 1,
+   "cpuFreqDirExists": true,
+   "threshold": "根据具体检测规则判定",
+   "cpuFreqFileExists": true,
+   "result": false
+  },
+  "时序分析检测": {
+   "memRatio": Infinity,
+   "reason": "浮点运算过快;",
+   "contextTime": 6505.0,
+   "ioTime": 20137500.0,
+   "syscallAvg": 126.3542,
+   "fpTime": 0.0,
+   "threshold": "根据具体检测规则判定",
+   "totalScore": 2.0,
+   "result": false
+  },
+  "内存对齐访问检测": {
+   "threshold": "根据具体检测规则判定",
+   "detection_reason": "未触发SIGBUS且性能比率低 (< 1.5)，可能是模拟器",
+   "architecture_type": "relaxed_alignment",
+   "performance_ratio": 0.936700977915821,
+   "signal_triggered": false,
+   "result": true
+  },
+  "传感器数据统计检测": {
+   "error": "传感器数据收集不足",
+   "result": false,
+   "threshold": "根据具体检测规则判定"
+  },
+  "CPU架构检测": {
+   "threshold": "根据具体检测规则判定",
+   "featureLineCount": 5,
+   "processorCount": 5,
+   "cpuInfoLength": 1024,
+   "hasEmulatorKeyword": false,
+   "result": false
+  },
+  "温度传感器检测": {
+   "hasTemperatureSensor": false,
+   "threshold": "根据具体检测规则判定",
+   "result": true
+  },
+  "性能计数器检测": {
+   "threshold": "根据具体检测规则判定",
+   "isRoot": false,
+   "allPathsExist": true,
+   "result": false
+  },
+  "GPU渲染检测": {
+   "eglVersion": "1.0",
+   "averageRenderTime": 0.0,
+   "gpuRenderer": "Mali-G77",
+   "renderCount": 0,
+   "threshold": "根据具体检测规则判定",
+   "gpuVendor": "ARM",
+   "openglVersion": "OpenGL ES 3.2 v1.r34p0-01eac0.627beafcac64515de80bf9ecb553387f",
+   "result": false
+  }
+ },
+ "temporal_trace": {
+  "install_times": null,
+  "uptime_days": null,
+  "data_counts": {
+   "apps": 0,
+   "photos": 0,
+   "sms": 0,
+   "calls": 0
+  },
+  "conditions": {
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false
+  },
+  "risk_score": -3,
+  "final_result": "NORMAL",
+  "threshold": "riskScore>0判定为仿真环境"
+ },
+ "decision_module": {
+  "is_emulator": false,
+  "risk_level": "LOW",
+  "positive_count": 7,
+  "total_count": 36,
+  "detection_rate": 0.19444444444444445,
+  "layer_details": {
+   "app_layer": {
+    "positive_count": 0,
+    "total_count": 7,
+    "is_emulator": false,
+    "threshold": "阳性数>0判定为模拟器"
+   },
+   "system_layer": {
+    "positive_count": 3,
+    "total_count": 17,
+    "is_emulator": false,
+    "threshold": "阳性数>=5判定为模拟器"
+   },
+   "hardware_layer": {
+    "positive_count": 4,
+    "total_count": 11,
+    "is_emulator": false,
+    "threshold": "阳性数>=6判定为模拟器"
+   },
+   "temporal_layer": {
+    "risk_score": -3,
+    "is_emulator": false,
+    "threshold": "riskScore>0判定为仿真环境"
+   }
+  },
+  "summary": "未检测到模拟器特征"
+ },
+ "ui_display": {
+  "statistics": {
+   "app_layer": "0/7 项阳性",
+   "system_layer": "3/17 项阳性",
+   "hardware_layer": "4/11 项阳性",
+   "temporal_layer": "0/1 项阳性",
+   "total": "7/36 项阳性 (19.4%)"
+  },
+  "details": {
+   "app_layer": {
+    "is_emulator": false,
+    "total_count": 7,
+    "positive_count": 0,
+    "detection_rate": 0.0,
+    "confidence_level": "无",
+    "detections": {
+     "AutomatedInteraction": false,
+     "DebuggingEnvironment": false,
+     "InstallSourceAnomaly": false,
+     "UIEnvironmentAnomaly": false,
+     "BehaviorAnomalies": false,
+     "UsageProfileAnomaly": false,
+     "DeviceConfigurationTraces": false
+    },
+    "detection_data": {
+     "AutomatedInteraction": {
+      "result": false,
+      "data": {
+       "touchEventCount": 50,
+       "detectionMode": "full",
+       "coordinateDispersionThreshold": 200.0,
+       "coordinateDispersion": 409.58963,
+       "timeVarianceThreshold": 100.0,
+       "threshold": "时间方差 < 100.0 且 坐标分散度 < 200.0",
+       "timeVariance": 1513.4735
+      }
+     },
+     "DebuggingEnvironment": {
+      "result": false,
+      "data": {
+       "hasXposed": false,
+       "hasFrida": false,
+       "tracerPid": "0",
+       "debuggerConnected": false,
+       "threshold": "检测到调试器连接、TracerPid非零或任何Hook框架",
+       "detectedItems": [],
+       "hasOtherHooks": false
+      }
+     },
+     "InstallSourceAnomaly": {
+      "result": false,
+      "data": {
+       "installerPackageName": "com.android.packageinstaller",
+       "threshold": "安装来源为null、com.android.shell、cmd 或 包含模拟器相关关键字",
+       "detectedItems": []
+      }
+     },
+     "UIEnvironmentAnomaly": {
+      "result": false,
+      "data": {
+       "isDeveloperOptionsEnabled": false,
+       "defaultSettingsCount": 1,
+       "isBrightnessDefault": true,
+       "isAdbEnabled": false,
+       "threshold": "默认设置项数量 >= 3",
+       "isTimeZoneDefault": false,
+       "isUsbDebuggingEnabled": false,
+       "detectedItems": [
+        "default_brightness"
+       ]
+      }
+     },
+     "BehaviorAnomalies": {
+      "result": false,
+      "data": {
+       "isBatteryAnomalous": false,
+       "detectedCount": 0,
+       "isSimCardAnomalous": false,
+       "isTelephonyAnomalous": false,
+       "threshold": "检测到任何一项行为异常",
+       "isNetworkAnomalous": false,
+       "detectedItems": [],
+       "isNativeLibraryAnomalous": false
+      }
+     },
+     "UsageProfileAnomaly": {
+      "result": false,
+      "contactCount": 53,
+      "smsCount": 2426,
+      "callCount": 2000,
+      "threshold": "联系人<5, 短信<5, 通话记录<3, 模拟器应用匹配率>80%",
+      "isEmulatorAppList": false,
+      "anomalyCount": 0
+     },
+     "DeviceConfigurationTraces": {
+      "result": false,
+      "data": {
+       "isDefaultRingtone": false,
+       "defaultConfigCount": 3,
+       "uptimeMillis": 51324965,
+       "isUsbStorageEnabled": false,
+       "uptimeHours": 14,
+       "timeZone": "Asia/Shanghai",
+       "isAutoBrightness": true,
+       "isDataRoamingOff": true,
+       "isNotProvisioned": false,
+       "threshold": "默认配置项数量 >= 4",
+       "detectedItems": [
+        "auto_brightness",
+        "data_roaming_off",
+        "short_uptime"
+       ],
+       "isDefaultTimeZone": false
+      }
+     }
+    }
+   },
+   "system_layer": {
+    "is_emulator": false,
+    "total_count": 17,
+    "positive_count": 3,
+    "detection_rate": 0.1764706,
+    "detections": {
+     "网络配置检测": false,
+     "系统时间检测": false,
+     "ADB调试检测": false,
+     "进程与服务检测": false,
+     "电话号码检测": false,
+     "文件与路径检测": false,
+     "已安装应用检测": true,
+     "IMSI检测": false,
+     "TelephonyManager综合检测": false,
+     "系统目录检测": false,
+     "系统属性检测": false,
+     "Hook框架检测": true,
+     "未对齐访问检测": false,
+     "设备ID检测": true,
+     "OpenGL渲染检测": false,
+     "权限无关检测": false,
+     "上下文切换检测": false
+    },
+    "detection_data": {
+     "网络配置检测": {
+      "detectedCount": 0,
+      "macAddress": null,
+      "networkInterface": "dummy0",
+      "ipAddress": "192.168.43.1",
+      "threshold": "检测到至少1个网络异常特征",
+      "detectedItems": []
+     },
+     "系统时间检测": {
+      "detectedCount": 0,
+      "timezone": "Asia/Shanghai",
+      "threshold": "检测到至少1个时间异常特征（接近1970年、运行时间过短、默认时区）",
+      "detectedItems": [],
+      "systemTime": 1773385191028,
+      "uptime": 51325118
+     },
+     "ADB调试检测": {
+      "detectedCount": 0,
+      "hasAdbdSocket": false,
+      "adbEnabled": false,
+      "threshold": "检测到至少1个ADB调试特征",
+      "usbDebuggingEnabled": false,
+      "detectedItems": [],
+      "canExecuteAdb": false,
+      "ro.debuggable": "0"
+     },
+     "进程与服务检测": {
+      "detectedCount": 0,
+      "hasLibHoudini": false,
+      "hasEmulatorProcesses": false,
+      "threshold": "检测到任何模拟器特有进程或库则判定为阳性",
+      "detectedItems": [],
+      "hasEmulatorLibs": false
+     },
+     "电话号码检测": {
+      "threshold": "检测电话号码为默认电话号码、长度异常、未知电话号码",
+      "phoneNumber": "null",
+      "detectedItems": []
+     },
+     "文件与路径检测": {
+      "detectedCount": 0,
+      "detectedFiles": [],
+      "totalFilesChecked": 12,
+      "threshold": "检测到任何模拟器特有文件或特征则判定为阳性"
+     },
+     "已安装应用检测": {
+      "missingCommonApps": true,
+      "threshold": "模拟器应用数量>=3个或缺少常见应用",
+      "emulatorAppCount": 0,
+      "emulatorApps": []
+     },
+     "IMSI检测": {
+      "threshold": "IMSI为未知、为默认值、长度异常或MCC/MNC无效",
+      "imsi": "null",
+      "detectedItems": [
+       "empty_imsi"
+      ]
+     },
+     "TelephonyManager综合检测": {
+      "networkCountryIso": "cn",
+      "phoneType": "GSM",
+      "voiceMailNumber": "null",
+      "threshold": "检测到任何TelephonyManager模拟器特征",
+      "deviceSoftwareVersion": "21",
+      "detectedItems": [],
+      "isSmsCapable": true,
+      "detectedCount": 0,
+      "isVoiceCapable": true,
+      "simOperator": "46007",
+      "simOperatorName": "CMCC",
+      "networkOperatorName": "中国移动"
+     },
+     "系统目录检测": {
+      "cpuInfoAnomaly": false,
+      "detectedCount": 0,
+      "powerSupplyAnomaly": false,
+      "threshold": "检测到任何模拟器目录特征",
+      "detectedItems": [],
+      "dataPartitionAnomaly": false,
+      "directoryStructureAnomaly": false
+     },
+     "系统属性检测": {
+      "propertyValues": "ro.build.model= | ro.product.brand=HUAWEI | ro.product.device=HWANG | ro.product.manufacturer=HUAWEI | ro.hardware=kirin985 | ro.bootloader=unknown | ro.build.fingerprint=HUAWEI/ANG-AN00/HWANG:12/HUAWEIANG-AN00/104.2.0.121C00:user/release-keys | ro.build.product=ANG | ro.product.name=ANG-AN00 | ro.build.description=ANG-AN00-user 104.2.0 HUAWEIANG-AN00 121-CHN-LGRP1 release-keys",
+      "threshold": "包含模拟器关键词（[emulator, generic, sdk, goldfish, droid4x, vbox, virtualbox, genymotion, bluestacks, nox, qemu]）",
+      "detectedProperties": []
+     },
+     "Hook框架检测": {
+      "detectedCount": 1,
+      "threshold": "检测到至少1个Hook框架",
+      "detectedFrameworks": [
+       "Other"
+      ]
+     },
+     "未对齐访问检测": {
+      "arraySize": 1048576,
+      "threshold": "如果ratio > 2.0，则认为是模拟器；否则认为不是模拟器",
+      "alignedTime": 250000,
+      "unalignedTime": 270833,
+      "iterations": 100000,
+      "ratio": 1.083332
+     },
+     "设备ID检测": {
+      "threshold": "检测到默认设备ID、默认IMSI、模拟器TAC或多个设备ID",
+      "imsi": "null",
+      "deviceId": "null",
+      "detectedItems": [
+       "default_device_id",
+       "default_imsi"
+      ]
+     },
+     "OpenGL渲染检测": {
+      "info": "OpenGL渲染检测需要Activity上下文，请在UI线程中调用具体实现"
+     },
+     "权限无关检测": {
+      "detectedCount": 0,
+      "propertyValues": {
+       "ro.build.type": "user",
+       "ro.build.tags": "release-keys",
+       "ro.build.description": "ANG-AN00-user 104.2.0 HUAWEIANG-AN00 121-CHN-LGRP1 release-keys",
+       "ro.build.user": "test",
+       "ro.build.host": "cn-west-hcd-5a-7d00ebdd11760498308023-788dd7b8f-zhcjn"
+      },
+      "threshold": "检测到至少1个测试构建属性或信息",
+      "detectedItems": []
+     },
+     "上下文切换检测": {
+      "finalLockValue": 0,
+      "threshold": "如果lock值达到2，则认为不是模拟器；否则认为是模拟器",
+      "timeout": 3000,
+      "elapsedTime": 10
+     }
+    }
+   },
+   "hardware_layer": {
+    "is_emulator": false,
+    "total_count": 11,
+    "positive_count": 4,
+    "detection_rate": 0.36363637,
+    "detections": {
+     "网络硬件检测": false,
+     "压力传感器检测": true,
+     "GPS位置检测": true,
+     "电源状态检测": false,
+     "时序分析检测": false,
+     "内存对齐访问检测": true,
+     "传感器数据统计检测": false,
+     "CPU架构检测": false,
+     "温度传感器检测": true,
+     "性能计数器检测": false,
+     "GPU渲染检测": false
+    },
+    "detection_data": {
+     "网络硬件检测": {
+      "interfaceCount": 6,
+      "threshold": "包含模拟器网络接口关键词 或 包含虚拟网卡MAC地址 或 缺少WiFi接口且网络接口总数少",
+      "hasWifiInterface": true,
+      "virtualMacCount": 0,
+      "hasEmulatorInterface": false
+     },
+     "压力传感器检测": {
+      "threshold": "缺少压力传感器 或 压力值超出合理范围 或 压力值长时间不变 或 所有压力采样值相同",
+      "hasPressureSensor": false
+     },
+     "GPS位置检测": {
+      "sampleCount": 0,
+      "threshold": "GPS提供者不可用 或 坐标为默认模拟器坐标 或 所有位置采样值相同 或 坐标精度异常"
+     },
+     "电源状态检测": {
+      "allLevelsSame": false,
+      "batteryLevels": [
+       55
+      ],
+      "batteryLevelCount": 1,
+      "cpuFreqDirExists": true,
+      "threshold": "电池电流信息缺失 或 电池电量长时间不变 或 CPU频率为0 或 CPU频率目录不存在",
+      "cpuFreqFileExists": true
+     },
+     "时序分析检测": {
+      "memRatio": Infinity,
+      "reason": "浮点运算过快;",
+      "contextTime": 6505.0,
+      "ioTime": 20137500.0,
+      "syscallAvg": 126.3542,
+      "fpTime": 0.0,
+      "threshold": "综合评分 ≥ 4.0 判定为模拟器",
+      "totalScore": 2.0
+     },
+     "内存对齐访问检测": {
+      "threshold": "未对齐内存访问在真实设备上会触发异常，模拟器会捕获并处理",
+      "detection_reason": "未触发SIGBUS且性能比率低 (< 1.5)，可能是模拟器",
+      "architecture_type": "relaxed_alignment",
+      "performance_ratio": 0.936700977915821,
+      "signal_triggered": false
+     },
+     "传感器数据统计检测": {
+      "error": "传感器数据收集不足"
+     },
+     "CPU架构检测": {
+      "threshold": "CPU核心数 < 2 或 包含模拟器关键词 或 未找到CPU特性信息 或 CPU实现者未知",
+      "featureLineCount": 5,
+      "processorCount": 5,
+      "cpuInfoLength": 1024,
+      "hasEmulatorKeyword": false
+     },
+     "温度传感器检测": {
+      "hasTemperatureSensor": false,
+      "threshold": "缺少温度传感器 或 温度值超出合理范围 或 温度值长时间不变 或 所有温度采样值相同"
+     },
+     "性能计数器检测": {
+      "threshold": "多个性能计数器文件不存在 或 CPU频率异常低 或 指令执行时间异常",
+      "isRoot": false,
+      "allPathsExist": true
+     },
+     "GPU渲染检测": {
+      "eglVersion": "1.0",
+      "averageRenderTime": 0.0,
+      "gpuRenderer": "Mali-G77",
+      "renderCount": 0,
+      "threshold": "渲染时间 < 10ms 或 包含模拟器GPU关键词 或 EGL初始化失败 或 OpenGL版本异常",
+      "gpuVendor": "ARM",
+      "openglVersion": "OpenGL ES 3.2 v1.r34p0-01eac0.627beafcac64515de80bf9ecb553387f"
+     }
+    }
+   },
+   "temporal_layer": {
+    "is_emulator": false,
+    "description": "真实设备",
+    "risk_score": -3,
+    "conditions": {},
+    "data_counts": {
+     "apps": 0,
+     "photos": 0,
+     "sms": 0,
+     "calls": 0
+    },
+    "device_uptime_days": 0,
+    "install_time_span_days": 0
+   }
+  }
+ }
+}

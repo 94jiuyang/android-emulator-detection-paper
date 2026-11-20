@@ -1,0 +1,867 @@
+{
+ "device_info": {
+  "device_id": "emulator_generic_x86_1773546662742",
+  "device_type": "模拟器",
+  "detection_time": "2026-03-14 23:51:02",
+  "android_version": "10"
+ },
+ "app_layer": {
+  "AutomatedInteraction": {
+   "result": false,
+   "data": {
+    "touchEventCount": 50,
+    "detectionMode": "full",
+    "coordinateDispersionThreshold": 200.0,
+    "coordinateDispersion": 425.1239,
+    "timeVarianceThreshold": 100.0,
+    "threshold": "时间方差 < 100.0 且 坐标分散度 < 200.0",
+    "timeVariance": 1312.5156
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "DebuggingEnvironment": {
+   "result": false,
+   "data": {
+    "hasXposed": false,
+    "hasFrida": false,
+    "tracerPid": "0",
+    "debuggerConnected": false,
+    "threshold": "检测到调试器连接、TracerPid非零或任何Hook框架",
+    "detectedItems": [],
+    "hasOtherHooks": false
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "InstallSourceAnomaly": {
+   "result": true,
+   "data": {
+    "installerPackageName": null,
+    "threshold": "安装来源为null、com.android.shell、cmd 或 包含模拟器相关关键字",
+    "detectedItems": [
+     "adb_install_null"
+    ]
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "UIEnvironmentAnomaly": {
+   "result": false,
+   "data": {
+    "isDeveloperOptionsEnabled": false,
+    "defaultSettingsCount": 2,
+    "isBrightnessDefault": false,
+    "isAdbEnabled": true,
+    "threshold": "默认设置项数量 >= 3",
+    "isTimeZoneDefault": true,
+    "isUsbDebuggingEnabled": false,
+    "detectedItems": [
+     "default_timezone",
+     "adb_enabled"
+    ]
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "BehaviorAnomalies": {
+   "result": true,
+   "data": {
+    "isBatteryAnomalous": true,
+    "detectedCount": 2,
+    "isSimCardAnomalous": false,
+    "isTelephonyAnomalous": false,
+    "threshold": "检测到任何一项行为异常",
+    "isNetworkAnomalous": true,
+    "detectedItems": [
+     "network_anomaly",
+     "battery_anomaly"
+    ],
+    "isNativeLibraryAnomalous": false
+   },
+   "threshold": "根据具体检测规则判定"
+  },
+  "UsageProfileAnomaly": {
+   "result": true,
+   "contactCount": 0,
+   "smsCount": 0,
+   "callCount": 0,
+   "threshold": "根据具体检测规则判定",
+   "isEmulatorAppList": true,
+   "anomalyCount": 4
+  },
+  "DeviceConfigurationTraces": {
+   "result": true,
+   "data": {
+    "isDefaultRingtone": false,
+    "defaultConfigCount": 4,
+    "uptimeMillis": 2545351,
+    "isUsbStorageEnabled": true,
+    "uptimeHours": 0,
+    "timeZone": "America/New_York",
+    "isAutoBrightness": false,
+    "isDataRoamingOff": true,
+    "isNotProvisioned": false,
+    "threshold": "默认配置项数量 >= 4",
+    "detectedItems": [
+     "default_timezone",
+     "data_roaming_off",
+     "usb_storage_enabled",
+     "short_uptime"
+    ],
+    "isDefaultTimeZone": true
+   },
+   "threshold": "根据具体检测规则判定"
+  }
+ },
+ "system_layer": {
+  "网络配置检测": {
+   "detectedCount": 2,
+   "macAddress": "02:00:00:00:00:00",
+   "networkInterface": "radio0",
+   "ipAddress": "10.0.2.15",
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [
+    "emulator_ip",
+    "emulator_network"
+   ],
+   "result": true
+  },
+  "系统时间检测": {
+   "detectedCount": 1,
+   "timezone": "America/New_York",
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [
+    "short_uptime"
+   ],
+   "systemTime": 1773546647911,
+   "uptime": 2545513,
+   "result": true
+  },
+  "ADB调试检测": {
+   "detectedCount": 2,
+   "hasAdbdSocket": true,
+   "adbEnabled": true,
+   "threshold": "根据具体检测规则判定",
+   "usbDebuggingEnabled": false,
+   "detectedItems": [
+    "adb_enabled",
+    "adbd_socket"
+   ],
+   "canExecuteAdb": false,
+   "ro.debuggable": "0",
+   "result": true
+  },
+  "进程与服务检测": {
+   "detectedCount": 1,
+   "hasLibHoudini": false,
+   "hasEmulatorProcesses": false,
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [
+    "emulator_libs"
+   ],
+   "hasEmulatorLibs": true,
+   "result": true
+  },
+  "电话号码检测": {
+   "threshold": "根据具体检测规则判定",
+   "phoneNumber": "+15****5554",
+   "detectedItems": [
+    "non_default_phone_number"
+   ],
+   "result": true
+  },
+  "文件与路径检测": {
+   "detectedCount": 1,
+   "detectedFiles": [
+    "/dev/qemu_pipe"
+   ],
+   "totalFilesChecked": 12,
+   "threshold": "根据具体检测规则判定",
+   "result": true
+  },
+  "已安装应用检测": {
+   "missingCommonApps": false,
+   "threshold": "根据具体检测规则判定",
+   "emulatorAppCount": 1,
+   "emulatorApps": [
+    "com.android.emulator.multidisplay"
+   ],
+   "result": false
+  },
+  "IMSI检测": {
+   "error": "权限被拒绝: getSubscriberId: The user 10147 does not meet the requirements to access device identifiers.",
+   "threshold": "根据具体检测规则判定",
+   "result": false
+  },
+  "TelephonyManager综合检测": {
+   "networkCountryIso": "us",
+   "phoneType": "GSM",
+   "voiceMailNumber": "+15****5049",
+   "threshold": "根据具体检测规则判定",
+   "deviceSoftwareVersion": "----",
+   "detectedItems": [
+    "default_operator",
+    "default_sim_name"
+   ],
+   "isSmsCapable": true,
+   "detectedCount": 2,
+   "isVoiceCapable": true,
+   "simOperator": "310260",
+   "simOperatorName": "Android",
+   "networkOperatorName": "Android",
+   "result": true
+  },
+  "系统目录检测": {
+   "cpuInfoAnomaly": false,
+   "detectedCount": 0,
+   "powerSupplyAnomaly": false,
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [],
+   "dataPartitionAnomaly": false,
+   "directoryStructureAnomaly": false,
+   "result": false
+  },
+  "系统属性检测": {
+   "propertyValues": "ro.build.model= | ro.product.brand=google | ro.product.device=generic_x86 | ro.product.manufacturer=Google | ro.hardware=ranchu | ro.bootloader=unknown | ro.build.fingerprint=google/sdk_gphone_x86/generic_x86:10/QSR1.211112.011/13135432:user/release-keys | ro.build.product=generic_x86 | ro.product.name=sdk_gphone_x86 | ro.build.description=sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys",
+   "threshold": "根据具体检测规则判定",
+   "detectedProperties": [
+    "ro.product.device=generic_x86",
+    "ro.build.fingerprint=google/sdk_gphone_x86/generic_x86:10/QSR1.211112.011/13135432:user/release-keys",
+    "ro.build.product=generic_x86",
+    "ro.product.name=sdk_gphone_x86",
+    "ro.build.description=sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys"
+   ],
+   "result": true
+  },
+  "Hook框架检测": {
+   "detectedCount": 0,
+   "threshold": "根据具体检测规则判定",
+   "detectedFrameworks": [],
+   "result": false
+  },
+  "未对齐访问检测": {
+   "arraySize": 1048576,
+   "threshold": "根据具体检测规则判定",
+   "alignedTime": 253300,
+   "unalignedTime": 276400,
+   "iterations": 100000,
+   "ratio": 1.0911962100276351,
+   "result": false
+  },
+  "设备ID检测": {
+   "threshold": "根据具体检测规则判定",
+   "imsi": "null",
+   "deviceId": "null",
+   "detectedItems": [
+    "default_device_id",
+    "default_imsi"
+   ],
+   "result": true
+  },
+  "OpenGL渲染检测": {
+   "info": "OpenGL渲染检测需要Activity上下文，请在UI线程中调用具体实现",
+   "result": false,
+   "threshold": "根据具体检测规则判定"
+  },
+  "权限无关检测": {
+   "detectedCount": 3,
+   "propertyValues": {
+    "ro.build.type": "user",
+    "ro.build.tags": "release-keys",
+    "ro.build.description": "sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys",
+    "ro.build.user": "android-build",
+    "ro.build.host": "r-fccdf3b0c08e0cff-pf26",
+    "ro.build.flavor": "sdk_gphone_x86-user"
+   },
+   "threshold": "根据具体检测规则判定",
+   "detectedItems": [
+    "ro.build.flavor",
+    "ro.build.description",
+    "BuildInfo"
+   ],
+   "result": true
+  },
+  "上下文切换检测": {
+   "finalLockValue": 0,
+   "threshold": "根据具体检测规则判定",
+   "timeout": 3000,
+   "elapsedTime": 13,
+   "result": false
+  }
+ },
+ "hardware_layer": {
+  "网络硬件检测": {
+   "interfaceCount": 8,
+   "threshold": "根据具体检测规则判定",
+   "hasWifiInterface": true,
+   "virtualMacCount": 0,
+   "hasEmulatorInterface": false,
+   "result": false
+  },
+  "压力传感器检测": {
+   "sampleCount": 10,
+   "sensorVendor": "The Android Open Source Project",
+   "sensorName": "Goldfish Pressure sensor",
+   "pressureRange": 0.0,
+   "minPressure": 1013.25,
+   "maxPressure": 1013.25,
+   "threshold": "根据具体检测规则判定",
+   "meanPressure": 1013.25,
+   "hasPressureSensor": true,
+   "result": true
+  },
+  "GPS位置检测": {
+   "sampleCount": 1,
+   "threshold": "根据具体检测规则判定",
+   "result": false
+  },
+  "电源状态检测": {
+   "allLevelsSame": false,
+   "batteryLevels": [
+    100
+   ],
+   "batteryLevelCount": 1,
+   "cpuFreqDirExists": true,
+   "threshold": "根据具体检测规则判定",
+   "cpuFreqFileExists": false,
+   "result": false
+  },
+  "时序分析检测": {
+   "memRatio": 8.03441372735939,
+   "reason": "",
+   "contextTime": 36687.0,
+   "ioTime": 29798500.0,
+   "syscallAvg": 341.8,
+   "fpTime": 26311200.0,
+   "threshold": "根据具体检测规则判定",
+   "totalScore": 0.0,
+   "result": false
+  },
+  "内存对齐访问检测": {
+   "threshold": "根据具体检测规则判定",
+   "detection_reason": "未触发SIGBUS且性能比率低 (< 1.5)，可能是模拟器",
+   "architecture_type": "relaxed_alignment",
+   "performance_ratio": 1.0338686468529605,
+   "signal_triggered": false,
+   "result": true
+  },
+  "传感器数据统计检测": {
+   "error": "传感器数据收集不足",
+   "result": false,
+   "threshold": "根据具体检测规则判定"
+  },
+  "CPU架构检测": {
+   "threshold": "根据具体检测规则判定",
+   "featureLineCount": 1,
+   "processorCount": 2,
+   "cpuInfoLength": 1024,
+   "hasEmulatorKeyword": true,
+   "result": true
+  },
+  "温度传感器检测": {
+   "sampleCount": 10,
+   "maxTemperature": 1.4e-45,
+   "temperatureRange": 1.4e-45,
+   "sensorVendor": "The Android Open Source Project",
+   "meanTemperature": 0.0,
+   "sensorName": "Goldfish Ambient Temperature sensor",
+   "minTemperature": 0.0,
+   "threshold": "根据具体检测规则判定",
+   "hasTemperatureSensor": true,
+   "result": true
+  },
+  "性能计数器检测": {
+   "threshold": "根据具体检测规则判定",
+   "isRoot": false,
+   "allPathsExist": false,
+   "result": true
+  },
+  "GPU渲染检测": {
+   "eglVersion": "1.0",
+   "averageRenderTime": 0.0,
+   "gpuRenderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2)",
+   "renderCount": 0,
+   "threshold": "根据具体检测规则判定",
+   "gpuVendor": "Google (NVIDIA Corporation)",
+   "openglVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 581.42)",
+   "result": true
+  }
+ },
+ "temporal_trace": {
+  "install_times": null,
+  "uptime_days": null,
+  "data_counts": {
+   "apps": 0,
+   "photos": 0,
+   "sms": 0,
+   "calls": 0
+  },
+  "conditions": {
+   "A": false,
+   "B": false,
+   "C": false,
+   "D": false
+  },
+  "risk_score": 2,
+  "final_result": "SUSPECTED_EMULATOR",
+  "threshold": "riskScore>0判定为仿真环境"
+ },
+ "decision_module": {
+  "is_emulator": true,
+  "risk_level": "MEDIUM",
+  "positive_count": 21,
+  "total_count": 36,
+  "detection_rate": 0.5833333333333334,
+  "layer_details": {
+   "app_layer": {
+    "positive_count": 4,
+    "total_count": 7,
+    "is_emulator": true,
+    "threshold": "阳性数>0判定为模拟器"
+   },
+   "system_layer": {
+    "positive_count": 10,
+    "total_count": 17,
+    "is_emulator": true,
+    "threshold": "阳性数>=5判定为模拟器"
+   },
+   "hardware_layer": {
+    "positive_count": 6,
+    "total_count": 11,
+    "is_emulator": true,
+    "threshold": "阳性数>=6判定为模拟器"
+   },
+   "temporal_layer": {
+    "risk_score": 2,
+    "is_emulator": true,
+    "threshold": "riskScore>0判定为仿真环境"
+   }
+  },
+  "summary": "应用层+系统层+硬件层+时序层检测到模拟器特征"
+ },
+ "ui_display": {
+  "statistics": {
+   "app_layer": "4/7 项阳性",
+   "system_layer": "10/17 项阳性",
+   "hardware_layer": "6/11 项阳性",
+   "temporal_layer": "1/1 项阳性",
+   "total": "21/36 项阳性 (58.3%)"
+  },
+  "details": {
+   "app_layer": {
+    "is_emulator": true,
+    "total_count": 7,
+    "positive_count": 4,
+    "detection_rate": 0.5714286,
+    "confidence_level": "中",
+    "detections": {
+     "AutomatedInteraction": false,
+     "DebuggingEnvironment": false,
+     "InstallSourceAnomaly": true,
+     "UIEnvironmentAnomaly": false,
+     "BehaviorAnomalies": true,
+     "UsageProfileAnomaly": true,
+     "DeviceConfigurationTraces": true
+    },
+    "detection_data": {
+     "AutomatedInteraction": {
+      "result": false,
+      "data": {
+       "touchEventCount": 50,
+       "detectionMode": "full",
+       "coordinateDispersionThreshold": 200.0,
+       "coordinateDispersion": 425.1239,
+       "timeVarianceThreshold": 100.0,
+       "threshold": "时间方差 < 100.0 且 坐标分散度 < 200.0",
+       "timeVariance": 1312.5156
+      }
+     },
+     "DebuggingEnvironment": {
+      "result": false,
+      "data": {
+       "hasXposed": false,
+       "hasFrida": false,
+       "tracerPid": "0",
+       "debuggerConnected": false,
+       "threshold": "检测到调试器连接、TracerPid非零或任何Hook框架",
+       "detectedItems": [],
+       "hasOtherHooks": false
+      }
+     },
+     "InstallSourceAnomaly": {
+      "result": true,
+      "data": {
+       "installerPackageName": null,
+       "threshold": "安装来源为null、com.android.shell、cmd 或 包含模拟器相关关键字",
+       "detectedItems": [
+        "adb_install_null"
+       ]
+      }
+     },
+     "UIEnvironmentAnomaly": {
+      "result": false,
+      "data": {
+       "isDeveloperOptionsEnabled": false,
+       "defaultSettingsCount": 2,
+       "isBrightnessDefault": false,
+       "isAdbEnabled": true,
+       "threshold": "默认设置项数量 >= 3",
+       "isTimeZoneDefault": true,
+       "isUsbDebuggingEnabled": false,
+       "detectedItems": [
+        "default_timezone",
+        "adb_enabled"
+       ]
+      }
+     },
+     "BehaviorAnomalies": {
+      "result": true,
+      "data": {
+       "isBatteryAnomalous": true,
+       "detectedCount": 2,
+       "isSimCardAnomalous": false,
+       "isTelephonyAnomalous": false,
+       "threshold": "检测到任何一项行为异常",
+       "isNetworkAnomalous": true,
+       "detectedItems": [
+        "network_anomaly",
+        "battery_anomaly"
+       ],
+       "isNativeLibraryAnomalous": false
+      }
+     },
+     "UsageProfileAnomaly": {
+      "result": true,
+      "contactCount": 0,
+      "smsCount": 0,
+      "callCount": 0,
+      "threshold": "联系人<5, 短信<5, 通话记录<3, 模拟器应用匹配率>80%",
+      "isEmulatorAppList": true,
+      "anomalyCount": 4
+     },
+     "DeviceConfigurationTraces": {
+      "result": true,
+      "data": {
+       "isDefaultRingtone": false,
+       "defaultConfigCount": 4,
+       "uptimeMillis": 2545351,
+       "isUsbStorageEnabled": true,
+       "uptimeHours": 0,
+       "timeZone": "America/New_York",
+       "isAutoBrightness": false,
+       "isDataRoamingOff": true,
+       "isNotProvisioned": false,
+       "threshold": "默认配置项数量 >= 4",
+       "detectedItems": [
+        "default_timezone",
+        "data_roaming_off",
+        "usb_storage_enabled",
+        "short_uptime"
+       ],
+       "isDefaultTimeZone": true
+      }
+     }
+    }
+   },
+   "system_layer": {
+    "is_emulator": true,
+    "total_count": 17,
+    "positive_count": 10,
+    "detection_rate": 0.5882353,
+    "detections": {
+     "网络配置检测": true,
+     "系统时间检测": true,
+     "ADB调试检测": true,
+     "进程与服务检测": true,
+     "电话号码检测": true,
+     "文件与路径检测": true,
+     "已安装应用检测": false,
+     "IMSI检测": false,
+     "TelephonyManager综合检测": true,
+     "系统目录检测": false,
+     "系统属性检测": true,
+     "Hook框架检测": false,
+     "未对齐访问检测": false,
+     "设备ID检测": true,
+     "OpenGL渲染检测": false,
+     "权限无关检测": true,
+     "上下文切换检测": false
+    },
+    "detection_data": {
+     "网络配置检测": {
+      "detectedCount": 2,
+      "macAddress": "02:00:00:00:00:00",
+      "networkInterface": "radio0",
+      "ipAddress": "10.0.2.15",
+      "threshold": "检测到至少1个网络异常特征",
+      "detectedItems": [
+       "emulator_ip",
+       "emulator_network"
+      ]
+     },
+     "系统时间检测": {
+      "detectedCount": 1,
+      "timezone": "America/New_York",
+      "threshold": "检测到至少1个时间异常特征（接近1970年、运行时间过短、默认时区）",
+      "detectedItems": [
+       "short_uptime"
+      ],
+      "systemTime": 1773546647911,
+      "uptime": 2545513
+     },
+     "ADB调试检测": {
+      "detectedCount": 2,
+      "hasAdbdSocket": true,
+      "adbEnabled": true,
+      "threshold": "检测到至少1个ADB调试特征",
+      "usbDebuggingEnabled": false,
+      "detectedItems": [
+       "adb_enabled",
+       "adbd_socket"
+      ],
+      "canExecuteAdb": false,
+      "ro.debuggable": "0"
+     },
+     "进程与服务检测": {
+      "detectedCount": 1,
+      "hasLibHoudini": false,
+      "hasEmulatorProcesses": false,
+      "threshold": "检测到任何模拟器特有进程或库则判定为阳性",
+      "detectedItems": [
+       "emulator_libs"
+      ],
+      "hasEmulatorLibs": true
+     },
+     "电话号码检测": {
+      "threshold": "检测电话号码为默认电话号码、长度异常、未知电话号码",
+      "phoneNumber": "+15****5554",
+      "detectedItems": [
+       "non_default_phone_number"
+      ]
+     },
+     "文件与路径检测": {
+      "detectedCount": 1,
+      "detectedFiles": [
+       "/dev/qemu_pipe"
+      ],
+      "totalFilesChecked": 12,
+      "threshold": "检测到任何模拟器特有文件或特征则判定为阳性"
+     },
+     "已安装应用检测": {
+      "missingCommonApps": false,
+      "threshold": "模拟器应用数量>=3个或缺少常见应用",
+      "emulatorAppCount": 1,
+      "emulatorApps": [
+       "com.android.emulator.multidisplay"
+      ]
+     },
+     "IMSI检测": {
+      "error": "权限被拒绝: getSubscriberId: The user 10147 does not meet the requirements to access device identifiers.",
+      "threshold": "IMSI为未知、为默认值、长度异常或MCC/MNC无效"
+     },
+     "TelephonyManager综合检测": {
+      "networkCountryIso": "us",
+      "phoneType": "GSM",
+      "voiceMailNumber": "+15****5049",
+      "threshold": "检测到任何TelephonyManager模拟器特征",
+      "deviceSoftwareVersion": "----",
+      "detectedItems": [
+       "default_operator",
+       "default_sim_name"
+      ],
+      "isSmsCapable": true,
+      "detectedCount": 2,
+      "isVoiceCapable": true,
+      "simOperator": "310260",
+      "simOperatorName": "Android",
+      "networkOperatorName": "Android"
+     },
+     "系统目录检测": {
+      "cpuInfoAnomaly": false,
+      "detectedCount": 0,
+      "powerSupplyAnomaly": false,
+      "threshold": "检测到任何模拟器目录特征",
+      "detectedItems": [],
+      "dataPartitionAnomaly": false,
+      "directoryStructureAnomaly": false
+     },
+     "系统属性检测": {
+      "propertyValues": "ro.build.model= | ro.product.brand=google | ro.product.device=generic_x86 | ro.product.manufacturer=Google | ro.hardware=ranchu | ro.bootloader=unknown | ro.build.fingerprint=google/sdk_gphone_x86/generic_x86:10/QSR1.211112.011/13135432:user/release-keys | ro.build.product=generic_x86 | ro.product.name=sdk_gphone_x86 | ro.build.description=sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys",
+      "threshold": "包含模拟器关键词（[emulator, generic, sdk, goldfish, droid4x, vbox, virtualbox, genymotion, bluestacks, nox, qemu]）",
+      "detectedProperties": [
+       "ro.product.device=generic_x86",
+       "ro.build.fingerprint=google/sdk_gphone_x86/generic_x86:10/QSR1.211112.011/13135432:user/release-keys",
+       "ro.build.product=generic_x86",
+       "ro.product.name=sdk_gphone_x86",
+       "ro.build.description=sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys"
+      ]
+     },
+     "Hook框架检测": {
+      "detectedCount": 0,
+      "threshold": "检测到至少1个Hook框架",
+      "detectedFrameworks": []
+     },
+     "未对齐访问检测": {
+      "arraySize": 1048576,
+      "threshold": "如果ratio > 2.0，则认为是模拟器；否则认为不是模拟器",
+      "alignedTime": 253300,
+      "unalignedTime": 276400,
+      "iterations": 100000,
+      "ratio": 1.0911962100276351
+     },
+     "设备ID检测": {
+      "threshold": "检测到默认设备ID、默认IMSI、模拟器TAC或多个设备ID",
+      "imsi": "null",
+      "deviceId": "null",
+      "detectedItems": [
+       "default_device_id",
+       "default_imsi"
+      ]
+     },
+     "OpenGL渲染检测": {
+      "info": "OpenGL渲染检测需要Activity上下文，请在UI线程中调用具体实现"
+     },
+     "权限无关检测": {
+      "detectedCount": 3,
+      "propertyValues": {
+       "ro.build.type": "user",
+       "ro.build.tags": "release-keys",
+       "ro.build.description": "sdk_gphone_x86-user 10 QSR1.211112.011 13135432 release-keys",
+       "ro.build.user": "android-build",
+       "ro.build.host": "r-fccdf3b0c08e0cff-pf26",
+       "ro.build.flavor": "sdk_gphone_x86-user"
+      },
+      "threshold": "检测到至少1个测试构建属性或信息",
+      "detectedItems": [
+       "ro.build.flavor",
+       "ro.build.description",
+       "BuildInfo"
+      ]
+     },
+     "上下文切换检测": {
+      "finalLockValue": 0,
+      "threshold": "如果lock值达到2，则认为不是模拟器；否则认为是模拟器",
+      "timeout": 3000,
+      "elapsedTime": 13
+     }
+    }
+   },
+   "hardware_layer": {
+    "is_emulator": true,
+    "total_count": 11,
+    "positive_count": 6,
+    "detection_rate": 0.54545456,
+    "detections": {
+     "网络硬件检测": false,
+     "压力传感器检测": true,
+     "GPS位置检测": false,
+     "电源状态检测": false,
+     "时序分析检测": false,
+     "内存对齐访问检测": true,
+     "传感器数据统计检测": false,
+     "CPU架构检测": true,
+     "温度传感器检测": true,
+     "性能计数器检测": true,
+     "GPU渲染检测": true
+    },
+    "detection_data": {
+     "网络硬件检测": {
+      "interfaceCount": 8,
+      "threshold": "包含模拟器网络接口关键词 或 包含虚拟网卡MAC地址 或 缺少WiFi接口且网络接口总数少",
+      "hasWifiInterface": true,
+      "virtualMacCount": 0,
+      "hasEmulatorInterface": false
+     },
+     "压力传感器检测": {
+      "sampleCount": 10,
+      "sensorVendor": "The Android Open Source Project",
+      "sensorName": "Goldfish Pressure sensor",
+      "pressureRange": 0.0,
+      "minPressure": 1013.25,
+      "maxPressure": 1013.25,
+      "threshold": "缺少压力传感器 或 压力值超出合理范围 或 压力值长时间不变 或 所有压力采样值相同",
+      "meanPressure": 1013.25,
+      "hasPressureSensor": true
+     },
+     "GPS位置检测": {
+      "sampleCount": 1,
+      "threshold": "GPS提供者不可用 或 坐标为默认模拟器坐标 或 所有位置采样值相同 或 坐标精度异常"
+     },
+     "电源状态检测": {
+      "allLevelsSame": false,
+      "batteryLevels": [
+       100
+      ],
+      "batteryLevelCount": 1,
+      "cpuFreqDirExists": true,
+      "threshold": "电池电流信息缺失 或 电池电量长时间不变 或 CPU频率为0 或 CPU频率目录不存在",
+      "cpuFreqFileExists": false
+     },
+     "时序分析检测": {
+      "memRatio": 8.03441372735939,
+      "reason": "",
+      "contextTime": 36687.0,
+      "ioTime": 29798500.0,
+      "syscallAvg": 341.8,
+      "fpTime": 26311200.0,
+      "threshold": "综合评分 ≥ 4.0 判定为模拟器",
+      "totalScore": 0.0
+     },
+     "内存对齐访问检测": {
+      "threshold": "未对齐内存访问在真实设备上会触发异常，模拟器会捕获并处理",
+      "detection_reason": "未触发SIGBUS且性能比率低 (< 1.5)，可能是模拟器",
+      "architecture_type": "relaxed_alignment",
+      "performance_ratio": 1.0338686468529605,
+      "signal_triggered": false
+     },
+     "传感器数据统计检测": {
+      "error": "传感器数据收集不足"
+     },
+     "CPU架构检测": {
+      "threshold": "CPU核心数 < 2 或 包含模拟器关键词 或 未找到CPU特性信息 或 CPU实现者未知",
+      "featureLineCount": 1,
+      "processorCount": 2,
+      "cpuInfoLength": 1024,
+      "hasEmulatorKeyword": true
+     },
+     "温度传感器检测": {
+      "sampleCount": 10,
+      "maxTemperature": 1.4e-45,
+      "temperatureRange": 1.4e-45,
+      "sensorVendor": "The Android Open Source Project",
+      "meanTemperature": 0.0,
+      "sensorName": "Goldfish Ambient Temperature sensor",
+      "minTemperature": 0.0,
+      "threshold": "缺少温度传感器 或 温度值超出合理范围 或 温度值长时间不变 或 所有温度采样值相同",
+      "hasTemperatureSensor": true
+     },
+     "性能计数器检测": {
+      "threshold": "多个性能计数器文件不存在 或 CPU频率异常低 或 指令执行时间异常",
+      "isRoot": false,
+      "allPathsExist": false
+     },
+     "GPU渲染检测": {
+      "eglVersion": "1.0",
+      "averageRenderTime": 0.0,
+      "gpuRenderer": "Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3060 Laptop GPU/PCIe/SSE2)",
+      "renderCount": 0,
+      "threshold": "渲染时间 < 10ms 或 包含模拟器GPU关键词 或 EGL初始化失败 或 OpenGL版本异常",
+      "gpuVendor": "Google (NVIDIA Corporation)",
+      "openglVersion": "OpenGL ES 2.0 (4.5.0 NVIDIA 581.42)"
+     }
+    }
+   },
+   "temporal_layer": {
+    "is_emulator": true,
+    "description": "可能是仿真环境",
+    "risk_score": 2,
+    "conditions": {},
+    "data_counts": {
+     "apps": 0,
+     "photos": 0,
+     "sms": 0,
+     "calls": 0
+    },
+    "device_uptime_days": 0,
+    "install_time_span_days": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  模拟器检测应用权限配置文件
+  
+  本文件详细说明了应用所需的各项权限及其用途说明。
+  在Android 6.0及以上版本中，部分权限需要在运行时动态申请。
+  
+  权限分级说明：
+  - 普通权限：安装时自动授予
+  - 危险权限：需要用户手动授权
+-->
+<permissions>
+    <!-- ========== 设备信息类权限 ========== -->
+    
+    <!-- 电话状态权限 -->
+    <!-- 用途：获取设备电话号码、IMEI、IMSI等唯一标识符 -->
+    <!-- 模拟器特征：真实设备有有效的IMEI，模拟器通常为空或固定值 -->
+    <permission name="android.permission.READ_PHONE_STATE" type="dangerous">
+        <description>用于检测设备标识符，识别模拟器特有的固定标识</description>
+        <usage>检测设备电话信息，包括IMEI、SIM序列号等</usage>
+    </permission>
+    
+    <!-- ========== 联系人与短信类权限 ========== -->
+    
+    <!-- 读取联系人权限 -->
+    <!-- 用途：检查联系人数据库的完整性和数量 -->
+    <!-- 模拟器特征：模拟器联系人数据库通常为空或数量极少 -->
+    <permission name="android.permission.READ_CONTACTS" type="dangerous">
+        <description>用于检查联系人数据库，模拟器通常联系人数量极少</description>
+        <usage>检测联系人数量和数据库完整性</usage>
+    </permission>
+    
+    <!-- 读取短信权限 -->
+    <!-- 用途：检查短信数据库的完整性和数量 -->
+    <!-- 模拟器特征：模拟器短信数据库通常为空 -->
+    <permission name="android.permission.READ_SMS" type="dangerous">
+        <description>用于检查短信数据库，模拟器通常短信记录极少</description>
+        <usage>检测短信数量和数据库完整性</usage>
+    </permission>
+    
+    <!-- ========== 网络类权限 ========== -->
+    
+    <!-- 网络状态权限 -->
+    <!-- 用途：检查网络连接状态和类型 -->
+    <!-- 模拟器特征：模拟器网络配置可能异常 -->
+    <permission name="android.permission.ACCESS_NETWORK_STATE" type="normal">
+        <description>用于检查网络连接状态，检测异常的网络配置</description>
+        <usage>获取网络类型、连接状态等信息</usage>
+    </permission>
+    
+    <!-- WiFi状态权限 -->
+    <!-- 用途：检查WiFi配置信息 -->
+    <!-- 模拟器特征：模拟器WiFi MAC地址可能异常 -->
+    <permission name="android.permission.ACCESS_WIFI_STATE" type="normal">
+        <description>用于检查WiFi配置，检测异常的WiFi信息</description>
+        <usage>获取WiFi MAC地址、SSID等信息</usage>
+    </permission>
+    
+    <!-- ========== 蓝牙类权限 ========== -->
+    
+    <!-- 蓝牙权限 -->
+    <!-- 用途：检查蓝牙适配器信息 -->
+    <!-- 模拟器特征：模拟器通常没有真实的蓝牙适配器 -->
+    <permission name="android.permission.BLUETOOTH" type="normal">
+        <description>用于检查蓝牙适配器，模拟器通常没有真实蓝牙</description>
+        <usage>检测蓝牙可用性和适配器信息</usage>
+    </permission>
+    
+    <!-- 蓝牙管理权限 -->
+    <!-- 用途：获取更详细的蓝牙信息 -->
+    <!-- 模拟器特征：可用于检测蓝牙地址是否被篡改 -->
+    <permission name="android.permission.BLUETOOTH_ADMIN" type="normal">
+        <description>用于管理蓝牙适配器，获取详细蓝牙信息</description>
+        <usage>扫描蓝牙设备和获取适配器详情</usage>
+    </permission>
+    
+    <!-- ========== 存储类权限 ========== -->
+    
+    <!-- 读取外部存储权限 -->
+    <!-- 用途：检查存储设备的容量和特征 -->
+    <!-- 模拟器特征：模拟器存储容量通常为固定值或异常 -->
+    <permission name="android.permission.READ_EXTERNAL_STORAGE" type="dangerous">
+        <description>用于检查存储容量和文件系统特征</description>
+        <usage>获取内部存储和外部存储容量信息</usage>
+    </permission>
+    
+    <!-- 写入外部存储权限 -->
+    <!-- 用途：创建测试文件验证存储功能 -->
+    <!-- 模拟器特征：可用于检测存储读写速度异常 -->
+    <permission name="android.permission.WRITE_EXTERNAL_STORAGE" type="dangerous">
+        <description>用于创建测试文件，检测存储性能特征</description>
+        <usage>创建临时文件测试存储性能</usage>
+    </permission>
+    
+    <!-- ========== 互联网权限 ========== -->
+    
+    <!-- 网络权限 -->
+    <!-- 用途：进行网络请求检查 -->
+    <!-- 模拟器特征：可用于检测网络延迟异常 -->
+    <permission name="android.permission.INTERNET" type="normal">
+        <description>用于进行网络请求，检测网络特征</description>
+        <usage>发起网络请求检测网络延迟和响应</usage>
+    </permission>
+    
+    <!-- ========== 位置类权限 ========== -->
+    
+    <!-- 精确定位权限 -->
+    <!-- 用途：获取GPS位置信息 -->
+    <!-- 模拟器特征：模拟器GPS位置可能固定或异常 -->
+    <permission name="android.permission.ACCESS_FINE_LOCATION" type="dangerous">
+        <description>用于获取精确GPS位置，检测位置信息异常</description>
+        <usage>获取GPS坐标和位置精度信息</usage>
+    </permission>
+    
+    <!-- 粗略定位权限 -->
+    <!-- 用途：获取网络位置信息 -->
+    <!-- 模拟器特征：可用于辅助检测位置信息一致性 -->
+    <permission name="android.permission.ACCESS_COARSE_LOCATION" type="dangerous">
+        <description>用于获取网络定位信息</description>
+        <usage>获取网络位置作为GPS定位的补充</usage>
+    </permission>
+    
+    <!-- ========== 权限使用说明 ========== -->
+    
+    <notes>
+        <note type="info">运行时权限：Android 6.0+需要在运行时申请危险权限</note>
+        <note type="info">权限说明：详细说明显示在应用权限管理页面</note>
+        <note type="info">最小权限：只申请应用实际需要的权限</note>
+    </notes>
+    
+</permissions>
