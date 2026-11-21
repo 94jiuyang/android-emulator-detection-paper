@@ -122,8 +122,9 @@ C.~Willems, R.~Hund, A.~Fobian, D.~Felsch, T.~Holz, and A.~Vasudevan, ``Down to
 
 \bibitem{killcod3}
 \BIBentryALTinterwordspacing
-killcod3, ``Android-emulator-detection-method,'' GitHub, 2022, accessed:
-  2026-06-07. [Online]. Available:
+killcod3, ``Android-emulator-detection-method,'' GitHub, 2022, commit
+  b48ace29da0665822b70f5b9810127ab0e05a29e, accessed 2026-06-07. [Online].
+  Available:
   \url{https://github.com/killcod3/Android-Emulator-Detection-Method}
 \BIBentrySTDinterwordspacing
 
@@ -208,28 +209,37 @@ A.~Guerra-Manzanares, ``Machine learning for android malware detection: Mission
 
 \bibitem{Lucas}
 \BIBentryALTinterwordspacing
-Lucas-CardosoO, ``android-emulator-detector,'' GitHub, 2023, accessed:
-  2026-06-07. [Online]. Available:
-  \url{https://github.com/Lucas-CardosoO/android-emulator-detector}
+Lucas-CardosoO, ``android-emulator-detector,'' GitHub, 2023, commit
+  78385a69c2a043b28c8db7fef3026a5d878f68c2, accessed 2026-06-07. [Online].
+  Available: \url{https://github.com/Lucas-CardosoO/android-emulator-detector}
 \BIBentrySTDinterwordspacing
 
 \bibitem{entidad}
 \BIBentryALTinterwordspacing
-Entidad, ``react-native-isemulator,'' GitHub, 2023, accessed: 2026-06-07.
-  [Online]. Available: \url{https://github.com/Entidad/react-native-isemulator}
+Entidad, ``react-native-isemulator,'' GitHub, 2023, commit
+  14f1f66335cc1efe0cbb1807ec903b8da015ff6e, accessed 2026-06-07. [Online].
+  Available: \url{https://github.com/Entidad/react-native-isemulator}
 \BIBentrySTDinterwordspacing
 
 \bibitem{mofneko}
 \BIBentryALTinterwordspacing
-mofneko, ``Emulatordetector,'' GitHub, 2019, accessed: 2026-06-07. [Online].
+mofneko, ``Emulatordetector,'' GitHub, 2019, commit
+  2107f50fbda5e493297b29edcaf89de58ff07c83, accessed 2026-06-07. [Online].
   Available: \url{https://github.com/mofneko/EmulatorDetector}
 \BIBentrySTDinterwordspacing
 
 \bibitem{framgia}
 \BIBentryALTinterwordspacing
-framgia, ``android-emulator-detector,'' GitHub, 2017, accessed: 2026-06-07.
-  [Online]. Available:
-  \url{https://github.com/framgia/android-emulator-detector}
+framgia, ``android-emulator-detector,'' GitHub, 2017, commit
+  871959641ddf1872b3fb342e46a973edcd496723, accessed 2026-06-07. [Online].
+  Available: \url{https://github.com/framgia/android-emulator-detector}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mamykin}
+\BIBentryALTinterwordspacing
+mamykin andrey, ``android-emulator-detector,'' GitHub, 2022, commit
+  48c4b608d0204a89e9d72b5068b6cfd905153b03, accessed 2026-06-07. [Online].
+  Available: \url{https://github.com/mamykin-andrey/android-emulator-detector}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Kumar}
@@ -239,13 +249,6 @@ S.~Kumar, D.~Mishra, B.~Panda, and S.~K. Shukla, ``Stdneut: Neutralizing
   environments,'' in \emph{Cryptology and Network Security: 19th International
   Conference, CANS 2020, Vienna, Austria, December 14–16, 2020, Proceedings},
   2020. [Online]. Available: \url{https://doi.org/10.1007/978-3-030-65411-5_5}
-\BIBentrySTDinterwordspacing
-
-\bibitem{mamykin}
-\BIBentryALTinterwordspacing
-mamykin andrey, ``android-emulator-detector,'' GitHub, 2022, accessed:
-  2026-06-07. [Online]. Available:
-  \url{https://github.com/mamykin-andrey/android-emulator-detector}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}

@@ -198,8 +198,37 @@ identifiers, network configuration, hook frameworks, and timing behavior. The \t
 memory access (JNI), sensors, power state, CPU/GPU characteristics, and performance counters. Each layer aggregates its method verdicts under a 
 per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq 6$ of 11. These layer verdicts drive the per-layer analysis 
 of Section~\ref{sec:eval}.
+The 	extit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from a score of zero and applies five weighted rules. Burst-style installation adds 4 when 80\% of the applications were installed within ten minutes, and 3 when the same share spans less than one hour. An invalid timeline adds 2 when installation timestamps lie in the future or when more than half of them are duplicated. Prolonged uptime without user data adds 2 when the device has run for more than seven days while carrying fewer than ten data items. A fresh but empty image adds 2 when uptime is below one day, total user data does not exceed 50 items, and fewer than 20 applications are installed. Conversely, the score drops by 3 when a device booted less than one day ago already carries more than 50 data items, which is the signature of a genuine phone. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
 
-The \textit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs), and emits an integer risk score with four levels: $-3$ and $0$ correspond to a genuine profile, $2$ to a ``possibly emulated'' profile, and $5$ to a ``very likely emulated'' profile. The score rises in response to inconsistencies such as burst-style application installation, future or duplicated install timestamps, prolonged uptime without user data, and fresh-but-empty environments. Conversely, the score drops by $3$ when a recently booted device already carries rich user data. The temporal indicator counts as positive when the score reaches 2, the lowest emulation-associated level. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
+Table~
+ef{tab:indicators} lists the 36 indicators that enter the decision.
+
+\begin{table}[!htb]
+\centering
+\caption{The 36 indicators grouped by layer. The per-layer rule fixes the layer verdict, whereas the decision module sums the raw indicator counts.}
+\label{tab:indicators}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.155\columnwidth}p{0.775\columnwidth}@{}}
+\toprule
+\textbf{Layer (rule)} & \textbf{Indicators} \\
+\midrule
+App
+(7, $\geq1$)
+& Automated interaction; Debugging environment; Usage-profile anomaly; Device-configuration traces; UI-environment anomaly; Behavior anomalies; Install-source anomaly \\
+System
+(17, $\geq5$)
+& Build properties; Files and paths; Processes and services; Device identifiers; Network configuration; Installed applications; OpenGL renderer; Hook frameworks; Permission-free checks; System time; ADB debugging; System directories; Context switching; Unaligned access; IMSI; Phone number; Telephony manager \\
+Hardware
+(11, $\geq6$)
+& Unaligned memory access (JNI); Sensor statistics; Power state; CPU architecture; Timing analysis; Network hardware; GPU renderer; Temperature sensor; Pressure sensor; GPS; Performance counters \\
+Temporal
+(1, $>0$)
+& Wear-and-tear risk score \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \subsection{Decision Module}
 The decision module collects the positive indicators of all four layers (36 in total) and flags the sample as an emulator when the total exceeds 
@@ -278,9 +307,10 @@ carries a Samsung prefix. Such inconsistencies therefore constitute exploitable 
 
 We collected 152 snapshots (10--18 per target) and retained the last 10 per target, yielding 140 samples (80 genuine, 60 emulated) over the 
 36 indicators. The ten snapshots of a target are taken within one session at roughly 30-second intervals. Consequently, the snapshots measure 
-detector stability rather than independent repetitions, and all cross-validated results are grouped by device. We compare against eight 
-open-source GitHub detectors (Lucas, Entidad, mofneko, framgia, ARAP\_lib, EmuDetLib, killcod3, mamykin~\cite{Lucas,entidad,mofneko,framgia,
-Dewen,Kumar,killcod3,mamykin}) executed on the same dataset under their official configurations.
+detector stability rather than independent repetitions, and all cross-validated results are grouped by device. We compare against eight baselines executed on the same dataset under their official configurations. Six are open-source GitHub 
+detectors obtained at the commits listed in their references (Lucas, Entidad, mofneko, framgia, killcod3, mamykin~\cite{Lucas,entidad,mofneko,framgia,
+killcod3,mamykin}). The remaining two, ARAP\_lib and EmuDetLib, are reproductions of the methods published in~\cite{Dewen} and~\cite{Kumar} that 
+we implemented because no maintained public implementation was available.
 
 We report three standard metrics. Accuracy is the share of samples classified correctly. Precision is the share of true emulator verdicts 
 among all samples flagged as emulators. Recall is the share of emulators that the framework identifies.
@@ -442,15 +472,13 @@ The surviving artifacts listed in Table~\ref{tab:emulators} nevertheless keep al
 
 \subsection{Comparison with Open-Source Baselines}
 
-Figure~\ref{fig:baselines} separates the baselines' accuracy on emulators from their accuracy on genuine samples. Each project occupies one 
-position on the horizontal axis with two bars, the left bar giving its detection rate on the 60 emulated samples and the right bar giving its 
-accuracy on the 80 genuine samples. A detector that works on both sides would place both bars near the top, so the vertical distance between 
-the two bars of a project measures how one-sided it is. Two one-sided failure modes dominate. Four baselines (mofneko, framgia, ARAP\_lib, killcod3) 
-over-classify. mofneko, ARAP\_lib, and killcod3 flag every emulator but classify no genuine sample correctly, and framgia flags 83.3\% of the 
-emulators while also classifying no genuine sample correctly. Entidad and mamykin under-detect: both reach 100\% on genuine samples but only 16.7\% on 
-emulators. EmuDetLib fails on both sides: it reaches 33.3\% on emulators and 0.0\% on genuine samples. Lucas performs best among the baselines at 93.3\% 
-on emulators yet detects only 1.2\% of genuine samples. The proposed framework remains the only evaluated detector whose two bars both reach the top, 
-which quantifies the limitation of single-dimensional or heuristic-only approaches.
+Figure~\ref{fig:baselines} separates each baseline into two bars, a detection rate on the 60 emulated samples and an accuracy on the 80 genuine 
+samples, so the gap between the bars measures how one-sided a detector is. Two failure modes dominate. Four baselines (mofneko, framgia, ARAP\_lib, 
+killcod3) over-classify: mofneko, ARAP\_lib, and killcod3 flag every emulator yet classify no genuine sample correctly, while framgia flags 83.3\% of 
+the emulators and likewise classifies no genuine sample correctly. Entidad and mamykin under-detect, reaching 100\% on genuine samples but only 16.7\% 
+on emulators. EmuDetLib fails on both sides at 33.3\% and 0.0\%. Lucas leads the baselines at 93.3\% on emulators yet detects only 1.2\% of genuine 
+samples. The proposed framework is the only detector whose two bars both reach the top, which quantifies the limitation of single-dimensional or 
+heuristic-only approaches.
 
 \begin{figure}[!htb]
     \centering
@@ -466,8 +494,7 @@ the reporting. LODO mitigates but does not remove this risk. A larger multi-sess
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Such restrictions degrade behavioural indicators, and temporal trace analysis 
-is the most exposed component because it relies on activity history rather than on presence alone. The framework source and the 140 per-sample 
-snapshots are available from the corresponding author upon reasonable request.
+is the most exposed component because it relies on activity history rather than on presence alone. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
