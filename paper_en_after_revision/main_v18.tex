@@ -181,14 +181,14 @@ result interface, so any one of them can be replaced without modifying the other
 It reads heterogeneous device information through several providers, checks the runtime permissions proactively, and falls back to 
 permission-independent indicators whenever the system or the user withholds a permission. Missing permissions are recorded as flags for 
 downstream analysis. The application declares eighteen Android permissions for telephony, contacts, SMS, call logs, storage, location, Bluetooth, 
-and network state. Thirteen of those permissions are runtime-dangerous.
+and network state. Twelve of them are runtime-dangerous, and the collector requests ten of them at launch.
 
 The unified model defines a generic \texttt{DetectionData} interface whose base implementation, \texttt{BaseDetectionData}, carries the common 
 fields (timestamps and data-source identifiers) together with serialization routines. Four subclasses (\texttt{AppLayerData}, \texttt{SystemLayerData}, 
 \texttt{HardwareLayerData}, \texttt{TemporalLayerData}) hold the layer-specific properties. Collection then proceeds in four stages. Raw acquisition 
 reads device parameters through system APIs. Encapsulation fills the layer-specific structures. Post-processing normalizes features and filters noise. 
 Persistence writes the snapshot as structured JSON and exposes it through a unified retrieval interface, so that offline analysis can recompute the 
-verdict from the same snapshot the detectors produced.
+verdict from the same snapshot the detectors produced. The hardware layer needs no runtime permission and always executes. Denying SMS or call-log access leaves 35 indicators by removing the temporal layer. Denying phone-state access leaves only the 11 hardware indicators, whose maximum score falls below the calibrated threshold of 13.
 
 \subsection{Detection Plugins}
 Each layer encapsulates its checks as an independent plugin with a uniform result interface (boolean verdict, confidence, latency, positive-indicator 
@@ -198,7 +198,7 @@ identifiers, network configuration, hook frameworks, and timing behavior. The \t
 memory access (JNI), sensors, power state, CPU/GPU characteristics, and performance counters. Each layer aggregates its method verdicts under a 
 per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq 6$ of 11. These layer verdicts drive the per-layer analysis 
 of Section~\ref{sec:eval}.
-The 	extit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from a score of zero and applies five weighted rules. Burst-style installation adds 4 when 80\% of the applications were installed within ten minutes, and 3 when the same share spans less than one hour. An invalid timeline adds 2 when installation timestamps lie in the future or when more than half of them are duplicated. Prolonged uptime without user data adds 2 when the device has run for more than seven days while carrying fewer than ten data items. A fresh but empty image adds 2 when uptime is below one day, total user data does not exceed 50 items, and fewer than 20 applications are installed. Conversely, the score drops by 3 when a device booted less than one day ago already carries more than 50 data items, which is the signature of a genuine phone. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
+The 	extit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from zero and applies five rules: 4 for a burst install with 80\% of applications inside ten minutes, 3 when that share spans under one hour, 2 for future or duplicated timestamps, 2 for more than seven days of uptime with almost no data, 2 for a fresh image with under twenty applications, and $-3$ when a device booted within a day already carries over fifty items. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
 
 Table~
 ef{tab:indicators} lists the 36 indicators that enter the decision.
@@ -493,8 +493,8 @@ should rely on the calibrated fusion rather than the temporal verdict alone. Sec
 the reporting. LODO mitigates but does not remove this risk. A larger multi-session dataset would therefore strengthen the 99.29\% generalization 
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
-Android privacy models restrict access to contacts, SMS, and call logs. Such restrictions degrade behavioural indicators, and temporal trace analysis 
-is the most exposed component because it relies on activity history rather than on presence alone. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access removes the application, system, and temporal layers, leaving the 11 hardware indicators, whose maximum score falls below the calibrated threshold, so deployments that withhold 
+phone-state access cannot reach the fusion verdict. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 

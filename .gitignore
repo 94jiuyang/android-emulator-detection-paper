@@ -6,3 +6,6 @@ paper_en_before_revision/main_v17_cn.*
 *.log
 *.out
 *.blg
+
+# 修改记录（仅本地留存）
+修改记录*.md
