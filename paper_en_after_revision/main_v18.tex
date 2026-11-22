@@ -235,7 +235,7 @@ The decision module collects the positive indicators of all four layers (36 in t
 a threshold. Comprehensive detection applies the calibrated threshold of Section~\ref{sec:threshold}. Single-layer detection applies the per-layer 
 rule to one layer and returns its verdict for fine-grained analysis. Fast detection instead restricts each layer to its high-confidence subset and 
 takes a disjunction over the resulting layer verdicts, so a positive hit in any high-confidence subset flags the sample immediately. Consequently, 
-fast detection trades calibrated precision for an immediate answer in startup-time self-checks. Plugin results, evidence maps, and JSON snapshots 
+fast detection trades calibrated precision for a reduced-time verdict in startup-time self-checks. Each plugin result records its own detection time, which enables offline latency profiling. Plugin results, evidence maps, and JSON snapshots 
 remain exposed for reproducibility.
 
 The three entry points differ in what they report. An analyst can inspect a layer that looks suspicious without the other three influencing the 
@@ -306,7 +306,8 @@ internally consistent. For example, LDPlayer reports a Xiaomi product name altho
 carries a Samsung prefix. Such inconsistencies therefore constitute exploitable signals in their own right.
 
 We collected 152 snapshots (10--18 per target) and retained the last 10 per target, yielding 140 samples (80 genuine, 60 emulated) over the 
-36 indicators. The ten snapshots of a target are taken within one session at roughly 30-second intervals. Consequently, the snapshots measure 
+36 indicators. The ten snapshots of a target are taken within one session at intervals of 23 to 509 seconds (median 71), and each interval bounds 
+the runtime of a full comprehensive detection from above. Consequently, the snapshots measure 
 detector stability rather than independent repetitions, and all cross-validated results are grouped by device. We compare against eight baselines executed on the same dataset under their official configurations. Six are open-source GitHub 
 detectors obtained at the commits listed in their references (Lucas, Entidad, mofneko, framgia, killcod3, mamykin~\cite{Lucas,entidad,mofneko,framgia,
 killcod3,mamykin}). The remaining two, ARAP\_lib and EmuDetLib, are reproductions of the methods published in~\cite{Dewen} and~\cite{Kumar} that 
@@ -437,16 +438,7 @@ disjunction over verdicts.
     \label{fig:intensity}
 \end{figure}
 
-Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. Each column is one sample, each row is 
-one layer, and colour encodes the share of a layer's indicator set that fires on that sample. The system row separates the two halves most 
-cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row is 
-weaker on the left and stronger on the right, with a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is 
-the flattest of the four, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545, which is why the hardware layer 
-separates the two groups poorly on its own. The temporal row is quantised to four levels, because the plug-in emits a four-level risk score, 
-and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. Reading the rows together 
-shows which layer contributes where. The system row supplies the only non-overlapping bands. The application row adds points on both sides 
-but concentrates its strength on emulated samples. The hardware row adds a steady background of points on both sides. The temporal row 
-contributes strong signals on most emulated samples, together with a cluster of false alarms.
+Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. Each column is one sample, each row is one layer, and colour encodes the share of a layer's indicator set that fires on that sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row adds points on both sides but concentrates its strength on emulated samples. The hardware row adds a steady background of points on both sides. The temporal row contributes strong signals on most emulated samples, together with a cluster of false alarms.
 
 \subsection{Per-Product Analysis}
 
@@ -458,9 +450,7 @@ hides nothing, clears the threshold by seven indicators. BlueStacks follows at f
 margin quantifies the headroom that an adversary needs in order to flip a decision. A product one indicator above the boundary crosses it by 
 suppressing a single artifact, whereas a product seven above must defeat several independent feature families.
 
-The commercial products customise hardware features, kernel symbols, and system properties, so they present a harder case than AVD. Cardoso et al. 
-reported that heavily modified products such as Nox were rarely identified by contemporary open-source heuristics~\cite{Cardoso2022ComparativeSO}. 
-The surviving artifacts listed in Table~\ref{tab:emulators} nevertheless keep all six products above the threshold.
+Cardoso et al. reported that heavily modified products such as Nox were rarely identified by contemporary open-source heuristics~\cite{Cardoso2022ComparativeSO}. The surviving artifacts in Table~\ref{tab:emulators} nevertheless keep all six products above the threshold.
 
 \begin{figure}[!htb]
     \centering
@@ -488,13 +478,13 @@ heuristic-only approaches.
 \end{figure}
 
 \section{Discussion and Limitations}
-Four limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
+Five limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
 should rely on the calibrated fusion rather than the temporal verdict alone. Second, the threshold is calibrated on the same 140 samples that serve 
 the reporting. LODO mitigates but does not remove this risk. A larger multi-session dataset would therefore strengthen the 99.29\% generalization 
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access removes the application, system, and temporal layers, leaving the 11 hardware indicators, whose maximum score falls below the calibrated threshold, so deployments that withhold 
-phone-state access cannot reach the fusion verdict. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+phone-state access cannot reach the fusion verdict. Fifth, the evaluation reports accuracy but not runtime cost. Each plugin records its detection time internally, and the snapshot intervals bound a comprehensive run to tens of seconds. CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
