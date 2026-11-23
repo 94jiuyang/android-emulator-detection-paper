@@ -478,6 +478,8 @@ heuristic-only approaches.
 \end{figure}
 
 \section{Discussion and Limitations}
+The surviving artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques. Moreover, these identifiers are visible to any application running inside the emulator, so the paper does not reveal capabilities that a product conceals. The per-sample artifacts accompany the released snapshots. We did not perform coordinated disclosure with emulator vendors, because these findings describe default configurations rather than a new vulnerability class. The margins also support a defensive reading, since they quantify how much hardening each product needs before the decision flips.
+
 Five limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
 should rely on the calibrated fusion rather than the temporal verdict alone. Second, the threshold is calibrated on the same 140 samples that serve 
 the reporting. LODO mitigates but does not remove this risk. A larger multi-session dataset would therefore strengthen the 99.29\% generalization 
