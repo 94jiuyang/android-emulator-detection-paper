@@ -70,7 +70,7 @@ features from the application, system, and hardware layers to establish broad en
 the corresponding detection methods to the collected data, enabling systematic analysis of environmental characteristics across the selected dimensions. 
 Finally, we integrate the outputs of all detectors through a unified decision-making layer to produce a comprehensive 
 emulator-identification result. Experimental evaluation across mainstream emulators demonstrates that the framework achieves 
-an overall accuracy of 100.00\%, with 100.00\% precision and 100.00\% recall, and outperforms existing open-source tools. 
+an overall accuracy of 100.00\% on the 140 evaluated samples, with 100.00\% precision and 100.00\% recall, and outperforms existing open-source tools. At the level of the 14 test environments, the 95\% interval of this result extends down to 78.5\%. 
 The framework provides security analysts with a practical means of evaluating virtual environments and mitigating environment-aware evasion.
 \end{abstract}
 
@@ -148,12 +148,11 @@ model that it spoofs and the artifact that still reveals it.
 \end{figure*}
 
 \section{Background and Related Work}
-An Android emulator is a software program that reproduces the Android mobile system on non-Android platforms, and it combines the Android operating 
-system with virtualization technology. Developers use emulators to test applications across Android versions and hardware configurations without 
-purchasing many physical devices, whereas analysts use them to execute unknown applications in an instrumented setting. Because applications can 
-inspect the environment in which they execute, an application may infer whether it runs on a virtualized device. This inference carries two opposite 
-uses. Financial and copyright-protection applications rely on detection to prevent reverse engineering and unauthorized use, whereas malware relies 
-on the same inference to withhold its payload during analysis.
+An Android emulator reproduces the Android mobile system on non-Android platforms by combining the operating system with virtualization technology. 
+Developers use emulators to test applications across Android versions and hardware configurations, whereas analysts use them to execute unknown 
+applications in an instrumented setting. Because applications can inspect the environment in which they execute, an application may infer whether it 
+runs on a virtualized device. Financial and copyright-protection applications rely on that inference to prevent reverse engineering and unauthorized 
+use, whereas malware relies on it to withhold its payload during analysis.
 
 Emulator detection techniques fall into three classes. Application-layer detection inspects user data artifacts (contacts, SMS, call logs), usage-profile fingerprints, and automated-interaction characteristics~\cite{Costamagna,Alzaylaee_2017,elsersy2022rise}. These checks assume that user data is absent or sparse, so an adversary that injects real user data defeats them. Our application layer therefore treats these checks as one evidence source rather than as a standalone verdict.
 
@@ -236,9 +235,8 @@ takes a disjunction over the resulting layer verdicts, so a positive hit in any 
 fast detection trades calibrated precision for a reduced-time verdict in startup-time self-checks. Each plugin result records its detection time. Plugin results, evidence maps, and JSON snapshots 
 remain exposed for reproducibility.
 
-The three entry points differ in what they report. An analyst can inspect a layer that looks suspicious without the other three influencing the 
-result. Comprehensive detection runs the plugins sequentially across all four layers and returns the global count together with the per-layer 
-breakdown. Every entry point returns the same result object, which records the layers executed, the raw plugin results, the detection latency, 
+The three entry points differ in what they report. Comprehensive detection runs the plugins sequentially across all four layers and returns the global 
+count together with the per-layer breakdown. Every entry point returns the same result object, which records the layers executed, the raw plugin results, the detection latency, 
 and the final flag.
 
 Missing permissions and runtime exceptions are reported as first-class results rather than as failures. A plugin that cannot execute returns an 
@@ -358,7 +356,7 @@ indicates a boundary case of score calibration rather than memorization.
 The sample size limits the precision of these estimates. A Wilson score interval places the 95\% confidence bounds of the 140/140 result 
 at 97.33\% and 100.00\%, and those of the 139/140 cross-validated result at 96.07\% and 99.87\%. The recall of 60/60 therefore carries a 
 lower bound of 93.98\%, and the specificity of 80/80 a lower bound of 95.42\%. These intervals follow from the 140 samples alone, so a 
-larger testbed would narrow them.
+larger testbed would narrow them. Because the snapshots of one target are not independent, the effective sample size is smaller than 140. Treated as 14 environments, the 14/14 result carries a 95\% Wilson interval of 78.5\% to 100.00\%. The 100.00\% figure is therefore an in-sample result, and the environment-level interval is the relevant bound for a new environment.
 
 With the threshold fixed at 13, we now report the outcome at this operating point.
 
@@ -405,7 +403,7 @@ layer's false positives to every sample that it touches. The gain of the framewo
 of features: accumulating raw indicator counts across all 36 checks and comparing the total against the calibrated threshold suppresses the weak 
 layers' false positives while preserving coverage.
 
-The hardware layer deserves a closer reading, because Table~\ref{tab:layers} alone makes it look weak. No sample is detected by the hardware layer 
+The hardware layer deserves a closer reading. No sample is detected by the hardware layer 
 alone (Figure~\ref{fig:cooccurrence}). Its contribution is additive rather than exclusive. Removing the hardware indicators drops the aggregate 
 accuracy from 100.00\% to 64.29\%. The hardware layer therefore supplies several 
 points to samples that other layers already identify, and the added points never turn a genuine sample into a final emulator verdict. A layer can
@@ -462,7 +460,7 @@ samples. The proposed framework is the only detector whose two bars both reach t
 \end{figure}
 
 \section{Discussion and Limitations}
-The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator, so no concealed capability is revealed. The per-sample artifacts accompany the released snapshots. We did not perform coordinated disclosure with emulator vendors, because these findings describe default configurations rather than a new vulnerability class. The margins also support a defensive reading, since they quantify the hardening each product needs before the decision flips.
+The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator, so no concealed capability is revealed. The per-sample artifacts accompany the released snapshots. We did not perform coordinated disclosure with emulator vendors, because these findings describe default configurations rather than a new vulnerability class.
 
 The testbed spans Android 7.1.2 to 16 and five vendor ROMs, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
 
@@ -477,8 +475,8 @@ phone-state access cannot reach the fusion verdict. Fifth, the evaluation report
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
 dimension under a single calibrated threshold. On 140 samples spanning eight genuine devices and six spoofing virtual environments, the framework 
-achieves 100.00\% accuracy, 100.00\% precision, and 100.00\% recall, retains 99.29\% under leave-one-device-out cross-validation, and remains the 
-only evaluated detector that reaches 100.00\% on both genuine samples and emulators. The per-layer ablation and the per-product margins expose 
+achieves 100.00\% accuracy, 100.00\% precision, and 100.00\% recall on those samples, retains 99.29\% under leave-one-device-out cross-validation, and remains the 
+only evaluated detector that reaches 100.00\% on both genuine samples and emulators. At the environment level, the 14/14 result carries a 95\% interval of 78.5\% to 100.00\%. The per-layer ablation and the per-product margins expose 
 which layers fail, why the fusion succeeds, and how much headroom remains.
 
 \bibliographystyle{IEEEtran}
