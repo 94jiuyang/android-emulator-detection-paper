@@ -142,7 +142,7 @@ model that it spoofs and the artifact that still reveals it.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.92\textwidth]{picture/Fig.3.png}
+    \includegraphics[width=1.0\textwidth]{picture/Fig.3.png}
     \caption{Multidimensional detection architecture. A data-collection module feeds a unified data model to four detection plugins. The decision module fuses all indicator counts.}
     \label{fig:architecture}
 \end{figure*}
@@ -155,9 +155,11 @@ inspect the environment in which they execute, an application may infer whether 
 uses. Financial and copyright-protection applications rely on detection to prevent reverse engineering and unauthorized use, whereas malware relies 
 on the same inference to withhold its payload during analysis.
 
-Emulator detection techniques fall into three classes. Application-layer detection inspects user data artifacts (contacts, SMS, call logs), 
-usage-profile fingerprints, and automated-interaction characteristics~\cite{Costamagna,Alzaylaee_2017,elsersy2022rise}. However, an attacker 
-evades these methods by injecting real user data. System-layer detection matches build properties, emulator-specific files (e.g., \texttt{/dev/qemud}, \texttt{goldfish}), process names, and permission-independent properties~\cite{Dewen,Kumar2012,Heid2024HaventWM,yan2025caed,Cardoso2022ComparativeSO,ChowAntiAE}. Such checks are brittle because properties are easily tampered with. Moreover, tools like Morpheus~\cite{Jing2014} generate the artifacts automatically. PIEDChecker~\cite{Yan2026} reduces the permission dependence of these checks. Hardware-layer detection exploits unaligned-memory behavior, context-switch latency, and CPU or sensor anomalies~\cite{Willems2012DownTT,Raffetseder,Martignoni,Song,Lin,Sahin,petsas}. This category remains robust although device diversity constrains it. Moreover, countermeasures such as InviSeal~\cite{kumar2022inviseal} mask its traces. Instruction-level deviations between real devices and emulators have also been located automatically~\cite{jiang2021automaticallylocatingarminstructions}. Learning-based detectors combine such multi-layer features~\cite{Dongni,Alejandro}. CAED deploys VAE-GAN architectures to synthesise additional training data and thereby mitigates dataset drift and data insufficiency~\cite{yan2025caed}. Interpretability and retraining overhead nevertheless remain obstacles.
+Emulator detection techniques fall into three classes. Application-layer detection inspects user data artifacts (contacts, SMS, call logs), usage-profile fingerprints, and automated-interaction characteristics~\cite{Costamagna,Alzaylaee_2017,elsersy2022rise}. These checks assume that user data is absent or sparse, so an adversary that injects real user data defeats them. Our application layer therefore treats these checks as one evidence source rather than as a standalone verdict.
+
+System-layer detection matches build properties, emulator-specific files (e.g., \texttt{/dev/qemud}, \texttt{goldfish}), process names, and permission-independent properties~\cite{Dewen,Kumar2012,Heid2024HaventWM,yan2025caed,Cardoso2022ComparativeSO,ChowAntiAE}. Such checks are brittle because properties are easily tampered with, and tools like Morpheus~\cite{Jing2014} generate the artifacts automatically. PIEDChecker~\cite{Yan2026} reduces the permission dependence of these checks but still relies on property matching. Our system layer combines property evidence with file, process, and telephony evidence under a per-layer threshold.
+
+Hardware-layer detection exploits unaligned-memory behavior, context-switch latency, and CPU or sensor anomalies~\cite{Willems2012DownTT,Raffetseder,Martignoni,Song,Lin,Sahin,petsas}. This category remains robust although device diversity constrains it, and countermeasures such as InviSeal~\cite{kumar2022inviseal} mask its traces. Instruction-level deviations between real devices and emulators have also been located automatically~\cite{jiang2021automaticallylocatingarminstructions}. Learning-based detectors combine such multi-layer features~\cite{Dongni,Alejandro}, and CAED deploys VAE-GAN architectures to synthesise additional training data and thereby mitigates dataset drift and data insufficiency~\cite{yan2025caed}. Interpretability and retraining overhead nevertheless remain obstacles. Our hardware layer keeps the direct measurements and fuses them with the other layers rather than training a classifier.
 
 Kondracki et al.~\cite{kondracki2022droid} observed that the temporal distribution of user data, rather than its mere presence, distinguishes 
 real devices from sandboxes. Our temporal layer builds on this observation. The evaluation in Section~IV quantifies both the standalone value 
@@ -165,11 +167,7 @@ of the layer and the false alarms that the layer produces on low-activity genuin
 
 \section{Framework Design}
 
-Figure~\ref{fig:architecture} presents the overall architecture, which reads from left to right. The left column lists the data providers that 
-feed the collection module and places the unified data model at its bottom. The centre column is the plugin manager together with the four 
-detection plugins, one per layer, each of which receives the data model and returns a result record. The right column holds the decision module, 
-where the plugin results become the final verdict. The legend at the lower right distinguishes data-collection relations, detector-to-plugin 
-relations, decision outputs, and control flow, so the arrows can be read at a glance.
+Figure~\ref{fig:architecture} presents the overall architecture. The collection module merges the provider records into a unified data model, the plugin manager runs the four detection plugins against that model, and the decision module turns their result records into the final verdict.
 
 The three modules are loosely coupled and mirror the structure of real malware's environment checks. The collection module merges the provider 
 records into a unified data model together with a collection-status record. The detection module hosts the four plugins described below, runs 
@@ -235,7 +233,7 @@ The decision module collects the positive indicators of all four layers (36 in t
 a threshold. Comprehensive detection applies the calibrated threshold of Section~\ref{sec:threshold}. Single-layer detection applies the per-layer 
 rule to one layer and returns its verdict for fine-grained analysis. Fast detection instead restricts each layer to its high-confidence subset and 
 takes a disjunction over the resulting layer verdicts, so a positive hit in any high-confidence subset flags the sample immediately. Consequently, 
-fast detection trades calibrated precision for a reduced-time verdict in startup-time self-checks. Each plugin result records its own detection time, which enables offline latency profiling. Plugin results, evidence maps, and JSON snapshots 
+fast detection trades calibrated precision for a reduced-time verdict in startup-time self-checks. Each plugin result records its detection time. Plugin results, evidence maps, and JSON snapshots 
 remain exposed for reproducibility.
 
 The three entry points differ in what they report. An analyst can inspect a layer that looks suspicious without the other three influencing the 
@@ -409,7 +407,7 @@ layers' false positives while preserving coverage.
 
 The hardware layer deserves a closer reading, because Table~\ref{tab:layers} alone makes it look weak. No sample is detected by the hardware layer 
 alone (Figure~\ref{fig:cooccurrence}). Its contribution is additive rather than exclusive. Removing the hardware indicators drops the aggregate 
-accuracy from 100.00\% to 64.29\%, because most emulated samples then fall below the threshold of 13. The hardware layer therefore supplies several 
+accuracy from 100.00\% to 64.29\%. The hardware layer therefore supplies several 
 points to samples that other layers already identify, and the added points never turn a genuine sample into a final emulator verdict. A layer can
 matter through its score contribution even when it never decides a sample on its own.
 
@@ -421,34 +419,21 @@ matter through its score contribution even when it never decides a sample on its
     \label{fig:cooccurrence}
 \end{figure}
 
-Figure~\ref{fig:cooccurrence} explains why the aggregation works by showing how the layer verdicts overlap. In the matrix, rows and columns both 
-denote the four detection layers, and a cell reports how many samples both of its layers flag as an emulator, so darker cells indicate stronger 
-agreement between the two layers. Each diagonal entry therefore gives the total number of samples that a layer flags (application 110, system 71, 
-hardware 42, temporal 60), and each off-diagonal entry counts the samples that two layers both flag. The overlap is uneven. The system and temporal 
-layers share 50 samples, whereas the system and hardware layers share only 28. All 42 samples flagged by the hardware layer also carry an 
-application-layer verdict. The layers therefore overlap in coverage. Each layer still contributes a different number of indicator points on each 
-sample, and the aggregate count combines those contributions. This is why the decision module accumulates indicators instead of taking a 
-disjunction over verdicts.
+Figure~\ref{fig:cooccurrence} shows why the aggregation works. Each diagonal entry gives the samples that a layer flags (application 110, system 71, hardware 42, temporal 60), and each off-diagonal entry gives the samples that two layers both flag. The overlap is uneven. System and temporal share 50 samples, system and hardware share only 28, and all 42 hardware-flagged samples also carry an application-layer verdict. The layers overlap in coverage, yet each contributes a different number of indicator points on each sample, which is why the decision module accumulates indicators instead of taking a disjunction over verdicts.
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.85\columnwidth]{picture/Fig.7.png}
+    \includegraphics[width=\columnwidth]{picture/Fig.7.png}
     \caption{Detection intensity of each layer across samples. Rows are the four layers, columns are the 140 samples sorted by true label, 
     and colour encodes the normalised indicator rate within a layer, except in the temporal row, where it encodes the normalised four-level risk score.}
     \label{fig:intensity}
 \end{figure}
 
-Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. Each column is one sample, each row is one layer, and colour encodes the share of a layer's indicator set that fires on that sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row adds points on both sides but concentrates its strength on emulated samples. The hardware row adds a steady background of points on both sides. The temporal row contributes strong signals on most emulated samples, together with a cluster of false alarms.
+Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row adds points on both sides but concentrates its strength on emulated samples. The hardware row adds a steady background of points on both sides. The temporal row contributes strong signals on most emulated samples, together with a cluster of false alarms.
 
 \subsection{Per-Product Analysis}
 
-Every product in the testbed is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} therefore reports the score 
-range and margin of each product over the threshold. Each vertical bar covers the score interval that the samples of one product occupy, 
-the dashed red line marks the threshold of 13, and the red label beside each bar gives the gap between the product's lowest score and that 
-threshold. The margins vary widely and do not track either the Android release or the degree of customization in any simple way. AVD, which 
-hides nothing, clears the threshold by seven indicators. BlueStacks follows at five, Nox and MuMu at three, and MEmu and LDPlayer at one. The 
-margin quantifies the headroom that an adversary needs in order to flip a decision. A product one indicator above the boundary crosses it by 
-suppressing a single artifact, whereas a product seven above must defeat several independent feature families.
+Every product in the testbed is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} therefore reports the score range and margin of each product over the threshold. The margins vary widely and do not track either the Android release or the degree of customization in any simple way. AVD, which hides nothing, clears the threshold by seven indicators. BlueStacks follows at five, Nox and MuMu at three, and MEmu and LDPlayer at one. A product one indicator above the boundary crosses it by suppressing a single artifact, whereas a product seven above must defeat several independent feature families.
 
 Cardoso et al. reported that heavily modified products such as Nox were rarely identified by contemporary open-source heuristics~\cite{Cardoso2022ComparativeSO}. The surviving artifacts in Table~\ref{tab:emulators} nevertheless keep all six products above the threshold.
 
@@ -467,8 +452,7 @@ samples, so the gap between the bars measures how one-sided a detector is. Two f
 killcod3) over-classify: mofneko, ARAP\_lib, and killcod3 flag every emulator yet classify no genuine sample correctly, while framgia flags 83.3\% of 
 the emulators and likewise classifies no genuine sample correctly. Entidad and mamykin under-detect, reaching 100\% on genuine samples but only 16.7\% 
 on emulators. EmuDetLib fails on both sides at 33.3\% and 0.0\%. Lucas leads the baselines at 93.3\% on emulators yet detects only 1.2\% of genuine 
-samples. The proposed framework is the only detector whose two bars both reach the top, which quantifies the limitation of single-dimensional or 
-heuristic-only approaches.
+samples. The proposed framework is the only detector whose two bars both reach the top.
 
 \begin{figure}[!htb]
     \centering
@@ -478,7 +462,9 @@ heuristic-only approaches.
 \end{figure}
 
 \section{Discussion and Limitations}
-The surviving artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques. Moreover, these identifiers are visible to any application running inside the emulator, so the paper does not reveal capabilities that a product conceals. The per-sample artifacts accompany the released snapshots. We did not perform coordinated disclosure with emulator vendors, because these findings describe default configurations rather than a new vulnerability class. The margins also support a defensive reading, since they quantify how much hardening each product needs before the decision flips.
+The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator, so no concealed capability is revealed. The per-sample artifacts accompany the released snapshots. We did not perform coordinated disclosure with emulator vendors, because these findings describe default configurations rather than a new vulnerability class. The margins also support a defensive reading, since they quantify the hardening each product needs before the decision flips.
+
+The testbed spans Android 7.1.2 to 16 and five vendor ROMs, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
 
 Five limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
 should rely on the calibrated fusion rather than the temporal verdict alone. Second, the threshold is calibrated on the same 140 samples that serve 
@@ -486,7 +472,7 @@ the reporting. LODO mitigates but does not remove this risk. A larger multi-sess
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access removes the application, system, and temporal layers, leaving the 11 hardware indicators, whose maximum score falls below the calibrated threshold, so deployments that withhold 
-phone-state access cannot reach the fusion verdict. Fifth, the evaluation reports accuracy but not runtime cost. Each plugin records its detection time internally, and the snapshot intervals bound a comprehensive run to tens of seconds. CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+phone-state access cannot reach the fusion verdict. Fifth, the evaluation reports accuracy but not runtime cost. Each plugin records its detection time, and the snapshot intervals bound a comprehensive run to tens of seconds, but CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
