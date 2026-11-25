@@ -370,34 +370,44 @@ so the framework neither raises a false alarm on a genuine sample nor misses an 
 
 \begin{table}[t]
 \centering
-\caption{Per-layer ablation. The OR row treats the three non-temporal layer verdicts as a disjunction.}
+\caption{Ablation. The upper block reports each layer used alone. The lower block removes one layer and reports accuracy with the threshold fixed at 13 or re-tuned on the reduced set.}
 \label{tab:layers}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Layer} & \textbf{Acc.} & \textbf{Pre.} & \textbf{Rec.} \\
 \midrule
+\multicolumn{4}{@{}l}{\textit{Single layer, threshold fixed at 13}} \\
 Application            & 64.29  & 54.55 & 100.00 \\
 System                 & 92.14  & 84.51 & 100.00 \\
 Hardware               & 67.14  & 66.67 & 46.67  \\
 Temporal               & 85.71  & 83.33 & 83.33  \\
 App + System + Hardware (OR) & 63.57 & 54.05 & 100.00 \\
 \midrule
+\multicolumn{4}{@{}l}{\textit{Leave one layer out, threshold fixed or re-tuned}} \\
+Removed & Fixed 13 & Re-tuned & Threshold \\
+none (36 indicators) & 100.00 & 100.00 & 12 \\
+hardware             & 64.29  & 100.00 & 7  \\
+temporal             & 97.14  & 100.00 & 12 \\
+application          & 97.14  & 100.00 & 10 \\
+system               & 57.14  & 83.57  & 7  \\
+\midrule
 \textbf{Proposed (threshold 13)} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:layers} ablates the layers, and no single layer suffices. The application layer flags 110 of 140 samples, gaining full 
-recall at the cost of 50 false positives. The system layer reaches 92.14\% accuracy yet misclassifies eleven genuine samples. The hardware 
-layer misses over half of the emulated samples. The temporal layer fires on ten snapshots of a single low-activity genuine device. This 
-device, a backup phone with minutes of uptime, little data, and few applications, resembles a fresh emulator image by wear-and-tear alone.
+The upper block reports each layer used alone, and no single layer suffices: the application layer gains full recall at the cost of 50 false positives,
+the system layer misclassifies eleven genuine samples, the hardware layer misses over half of the emulated samples, and the temporal layer fires on ten
+snapshots of a single low-activity backup phone. A disjunction over the three non-temporal verdicts offers no remedy (63.57\%), because it propagates the
+application layer's false positives.
 
-The hardware layer deserves a closer reading. No sample is detected by the hardware layer 
-alone (Figure~\ref{fig:cooccurrence}). Its contribution is additive rather than exclusive. Removing the hardware indicators drops the aggregate 
-accuracy from 100.00\% to 64.29\%. The hardware layer therefore supplies several 
-points to samples that other layers already identify, and the added points never turn a genuine sample into a final emulator verdict. A layer can
-matter through its score contribution even when it never decides a sample on its own.
+The lower block separates layer value from the threshold choice. Fixing the threshold after a removal makes the remaining counts fall as a whole, which is why
+removing the hardware indicators appears to cost 35.71 points. Re-tuning on the reduced set removes that artefact: four of the five configurations still
+separate the classes, and only the system layer is indispensable, with its removal collapsing the score gap from 1 to $-3$. The gain therefore stems from
+aggregation rather than from any individual feature. No sample is detected by the hardware layer alone (Figure~\ref{fig:cooccurrence}), yet its points keep
+the hardware-removed configuration clear of the re-tuned boundary.
 
 \begin{figure}[!htb]
     \centering
@@ -407,7 +417,7 @@ matter through its score contribution even when it never decides a sample on its
     \label{fig:cooccurrence}
 \end{figure}
 
-Figure~\ref{fig:cooccurrence} shows why the aggregation works. Each diagonal entry gives the samples that a layer flags (application 110, system 71, hardware 42, temporal 60), and each off-diagonal entry gives the samples that two layers both flag. System and temporal share 50 samples, system and hardware only 28, and all 42 hardware-flagged samples also carry an application-layer verdict. Each layer still contributes a different number of indicator points on each sample, which is why the decision module accumulates indicators instead of taking a disjunction over verdicts.
+Figure~\ref{fig:cooccurrence} shows why aggregation works. Diagonal entries give the samples each layer flags (application 110, system 71, hardware 42, temporal 60), and off-diagonal entries give the samples two layers both flag. System and temporal share 50 samples, system and hardware only 28, and all 42 hardware-flagged samples also carry an application verdict. Each layer still contributes a different number of points, which is why the decision module accumulates indicators instead of taking a disjunction.
 
 \begin{figure}[!htb]
     \centering
@@ -417,11 +427,11 @@ Figure~\ref{fig:cooccurrence} shows why the aggregation works. Each diagonal ent
     \label{fig:intensity}
 \end{figure}
 
-Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row concentrates its strength on emulated samples, the hardware row adds a steady background, and the temporal row contributes strong signals with a cluster of false alarms.
+Figure~\ref{fig:intensity} shows how each layer varies from sample to sample. The system row separates the two halves most cleanly, with mean rates of 0.229 and 0.485 and non-overlapping bands. The application row has means of 0.125 against 0.314 and peaks of 0.286 against 0.714. The hardware row is the flattest, with means of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone discussed above. The system row supplies the only non-overlapping bands, the application row concentrates its strength on emulated samples, the hardware row adds a steady background, and the temporal row contributes strong signals with a cluster of false alarms.
 
 \subsection{Per-Product Analysis}
 
-Every product is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} reports the score range and margin of each product. The margins vary widely and do not track either the Android release or the degree of customization in any simple way. AVD, which hides nothing, clears the threshold by seven indicators. BlueStacks follows at five, Nox and MuMu at three, and MEmu and LDPlayer at one. A product one indicator above the boundary crosses it by suppressing a single artifact, whereas a product seven above must defeat several independent feature families. MEmu and LDPlayer clear the threshold by a single indicator, so their detection rests on one artifact that an adversary could suppress. The 99.29\% cross-validated estimate therefore reflects the current state of these products rather than a comfortable margin.
+Every product is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} reports the score range and margin of each product. The margins vary widely and do not track either the Android release or the degree of customization. AVD clears the threshold by seven indicators, BlueStacks by five, Nox and MuMu by three, and MEmu and LDPlayer by one. A product one indicator above the boundary crosses it by suppressing a single artifact, whereas a product seven above must defeat several independent feature families. The 99.29\% cross-validated estimate therefore reflects the current state of these products rather than a comfortable margin.
 
 Although Cardoso et al. found that heavily modified products such as Nox were rarely identified by contemporary heuristics~\cite{Cardoso2022ComparativeSO}, the surviving artifacts in Table~\ref{tab:emulators} keep all six products above the threshold.
 
@@ -452,11 +462,10 @@ The label correlates with the OS version and the vendor, so we repeat the evalua
 the only releases represented by both classes, leaves 50 samples (30 genuine, 20 emulated). All 50 are classified correctly, genuine scores stay in 
 $[6,10]$, and emulated scores stay in $[16,21]$, so the separation survives when the OS version is held fixed. Holding out one vendor at a time leaves 
 the remaining samples at 100.00\% in all five cases, and the held-out vendor is classified correctly in every fold. The SIM state is not a shortcut either, 
-because both classes contain devices with and without a card. Device age and data richness are not reported, because the released snapshots do not persist 
-the uptime and activity counters that the temporal layer consumes.
+because both classes contain devices with and without a card. Device age and data richness are not reported, because the released snapshots do not persist the counters that the temporal layer consumes.
 
 \section{Discussion and Limitations}
-The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator, so no concealed capability is revealed. The per-sample artifacts accompany the released snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations rather than a new vulnerability class.
+The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator. The per-sample artifacts accompany the released snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations.
 
 The testbed spans Android 7.1.2 to 16 and five vendor ROMs, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
 
@@ -466,7 +475,7 @@ the reporting. LODO mitigates but does not remove this risk. A larger multi-sess
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, whose 
-maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost, because CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
