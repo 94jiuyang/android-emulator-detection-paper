@@ -70,7 +70,7 @@ features from the application, system, and hardware layers to establish broad en
 the corresponding detection methods to the collected data, enabling systematic analysis of environmental characteristics across the selected dimensions. 
 Finally, we integrate the outputs of all detectors through a unified decision-making layer to produce a comprehensive 
 emulator-identification result. Experimental evaluation across mainstream emulators demonstrates that the framework achieves 
-an overall accuracy of 100.00\% on the 140 evaluated samples, with 100.00\% precision and 100.00\% recall, and outperforms existing open-source tools. At the level of the 14 test environments, the 95\% interval of this result extends down to 78.5\%. 
+an overall accuracy of 100.00\% on the 140 evaluated samples, with 100.00\% precision and 100.00\% recall, and outperforms the open-source heuristic tools we evaluated. At the level of the 14 test environments, the 95\% interval of this result extends down to 78.5\%. 
 The framework provides security analysts with a practical means of evaluating virtual environments and mitigating environment-aware evasion.
 \end{abstract}
 
@@ -118,7 +118,7 @@ relationships, whereas emulator-generated data often lacks temporal coherence.
 To validate framework effectiveness, we constructed a dataset containing six mainstream emulators, including AVD, BlueStacks, Nox, MuMu, LDPlayer, 
 and MEmu, together with eight genuine devices. A new baseline was established from existing open-source projects on GitHub and implementations 
 reported in the literature. Experimental results show that the proposed framework achieves 100.00\% overall accuracy, 100.00\% precision, 
-and 100.00\% recall for emulator identification, and outperforms existing open-source detection tools. The framework helps security analysts 
+and 100.00\% recall for emulator identification, and outperforms the open-source heuristic tools we evaluated. The framework helps security analysts 
 expose weaknesses in analysis environments and provides a foundation for developing evasion-resistant dynamic-analysis systems.
 
 Our contributions are:
@@ -159,9 +159,9 @@ System-layer detection matches build properties, emulator-specific files (e.g., 
 
 Hardware-layer detection exploits unaligned-memory behavior, context-switch latency, and CPU or sensor anomalies~\cite{Willems2012DownTT,Raffetseder,Martignoni,Song,Lin,Sahin,petsas}. This category remains robust although device diversity constrains it, and countermeasures such as InviSeal~\cite{kumar2022inviseal} mask its traces. Instruction-level deviations have also been located automatically~\cite{jiang2021automaticallylocatingarminstructions}. Learning-based detectors combine such features~\cite{Dongni,Alejandro}, and CAED deploys VAE-GAN architectures to synthesise training data and mitigate dataset drift~\cite{yan2025caed}, although interpretability and retraining overhead remain obstacles. Our hardware layer keeps the direct measurements and fuses them with the other layers.
 
-Kondracki et al.~\cite{kondracki2022droid} observed that the temporal distribution of user data, rather than its mere presence, distinguishes 
-real devices from sandboxes. Our temporal layer builds on this observation. The evaluation in Section~IV quantifies both the standalone value 
-of the layer and the false alarms that the layer produces on low-activity genuine devices.
+Kondracki et al.~\cite{kondracki2022droid} observed that the temporal distribution of user data, rather than its presence, distinguishes real 
+devices from sandboxes, and our temporal layer builds on that observation. Section~IV quantifies both its standalone value and the false alarms 
+it produces on low-activity genuine devices.
 
 \section{Framework Design}
 
@@ -238,9 +238,8 @@ count together with the per-layer breakdown. Every entry point returns the same 
 Missing permissions and runtime exceptions are reported as first-class results. A plugin that cannot execute returns an insufficient-permission 
 result with the withheld permissions, and a plugin that raises an exception returns an error result with the message. Both fold into the unified output.
 
-The decision module depends only on the result interface. A new plugin therefore joins the aggregation step without any change to core code. 
-Snapshots written by the collection module carry the per-layer counts and the temporal risk score, so the verdict can be recomputed offline 
-from a snapshot without rerunning the device checks.
+The decision module depends only on the result interface, so a new plugin joins the aggregation without any change to core code. Snapshots carry 
+the per-layer counts and the temporal risk score, so the verdict can be recomputed offline without rerunning the device checks.
 
 \section{Evaluation}
 \label{sec:eval}
@@ -288,8 +287,7 @@ LDPlayer   & SM-G9650 (star2qltechn) & 9     & \texttt{com.\-android.\-coreservi
 \end{tabular}
 \end{table}
 
-Tables~\ref{tab:devices} and~\ref{tab:emulators} detail the testbed. The physical devices span 
-five vendor ecosystems, four tiers, and both SIM states, and they run Android 10 to 16 with no root access. 
+Tables~\ref{tab:devices} and~\ref{tab:emulators} detail the testbed. The physical devices span five vendors (Huawei, Honor, vivo, Xiaomi, and realme), four tiers, and both SIM states, and they run Android 10 to 16 with no root access. 
 The virtual environments run Android 7.1.2 to 12. The six products report five distinct model strings, because Nox and BlueStacks both 
 present the Samsung string SM-G9550. We separated those two products by artifacts that survive the spoofing, such as installer packages shipped 
 with the emulator. The spoofing is not always 
@@ -390,14 +388,10 @@ App + System + Hardware (OR) & 63.57 & 54.05 & 100.00 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:layers} ablates the layers. No single layer suffices. The application layer flags 110 of 140 samples and therefore gains full 
+Table~\ref{tab:layers} ablates the layers, and no single layer suffices. The application layer flags 110 of 140 samples, gaining full 
 recall at the cost of 50 false positives. The system layer reaches 92.14\% accuracy yet misclassifies eleven genuine samples. The hardware 
-layer misses over half of the emulated samples. The temporal layer fires on ten snapshots of a single low-activity genuine device. This device, 
-a backup phone with minutes of uptime, little data, and few applications, resembles a fresh emulator image by wear-and-tear alone. Treating the 
-three non-temporal layer verdicts as a disjunction therefore offers no remedy (63.57\%), because the disjunction propagates the application 
-layer's false positives to every sample that it touches. The gain of the framework stems from the aggregation rule rather than from the addition 
-of features: accumulating raw indicator counts across all 36 checks and comparing the total against the calibrated threshold suppresses the weak 
-layers' false positives while preserving coverage.
+layer misses over half of the emulated samples. The temporal layer fires on ten snapshots of a single low-activity genuine device. This 
+device, a backup phone with minutes of uptime, little data, and few applications, resembles a fresh emulator image by wear-and-tear alone.
 
 The hardware layer deserves a closer reading. No sample is detected by the hardware layer 
 alone (Figure~\ref{fig:cooccurrence}). Its contribution is additive rather than exclusive. Removing the hardware indicators drops the aggregate 
@@ -423,11 +417,11 @@ Figure~\ref{fig:cooccurrence} shows why the aggregation works. Each diagonal ent
     \label{fig:intensity}
 \end{figure}
 
-Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row adds points on both sides but concentrates its strength on emulated samples, the hardware row adds a steady background, and the temporal row contributes strong signals on most emulated samples with a cluster of false alarms.
+Figure~\ref{fig:intensity} shows how the indicator rate of each layer varies from sample to sample. The system row separates the two halves most cleanly, with a mean rate of 0.229 on genuine samples and 0.485 on emulated ones, and its two bands do not overlap. The application row has a mean rate of 0.125 against 0.314 and peak values of 0.286 against 0.714. The hardware row is the flattest, with mean rates of 0.390 and 0.494 and overlapping ranges that both reach 0.545. The temporal row is quantised to four levels, and the ten cells at 0.625 in the left half belong to the backup phone whose false alarms are discussed above. The system row supplies the only non-overlapping bands. The application row concentrates its strength on emulated samples, the hardware row adds a steady background, and the temporal row contributes strong signals with a cluster of false alarms.
 
 \subsection{Per-Product Analysis}
 
-Every product in the testbed is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} therefore reports the score range and margin of each product over the threshold. The margins vary widely and do not track either the Android release or the degree of customization in any simple way. AVD, which hides nothing, clears the threshold by seven indicators. BlueStacks follows at five, Nox and MuMu at three, and MEmu and LDPlayer at one. A product one indicator above the boundary crosses it by suppressing a single artifact, whereas a product seven above must defeat several independent feature families. MEmu and LDPlayer clear the threshold by a single indicator, so their detection rests on one artifact that an adversary could suppress. The 99.29\% cross-validated estimate therefore reflects the current state of these products rather than a comfortable margin.
+Every product is detected, so per-product accuracy saturates. Figure~\ref{fig:score_range} reports the score range and margin of each product. The margins vary widely and do not track either the Android release or the degree of customization in any simple way. AVD, which hides nothing, clears the threshold by seven indicators. BlueStacks follows at five, Nox and MuMu at three, and MEmu and LDPlayer at one. A product one indicator above the boundary crosses it by suppressing a single artifact, whereas a product seven above must defeat several independent feature families. MEmu and LDPlayer clear the threshold by a single indicator, so their detection rests on one artifact that an adversary could suppress. The 99.29\% cross-validated estimate therefore reflects the current state of these products rather than a comfortable margin.
 
 Although Cardoso et al. found that heavily modified products such as Nox were rarely identified by contemporary heuristics~\cite{Cardoso2022ComparativeSO}, the surviving artifacts in Table~\ref{tab:emulators} keep all six products above the threshold.
 
@@ -441,11 +435,10 @@ Although Cardoso et al. found that heavily modified products such as Nox were ra
 
 \subsection{Comparison with Open-Source Baselines}
 
-Figure~\ref{fig:baselines} separates each baseline into a detection rate on the 60 emulated samples and an accuracy on the 80 genuine samples, so the 
-gap between the bars measures how one-sided a detector is. Four baselines (mofneko, framgia, ARAP\_lib, killcod3) over-classify: mofneko, ARAP\_lib, 
-and killcod3 flag every emulator yet classify no genuine sample correctly, and framgia flags 83.3\% with the same outcome. Entidad and mamykin 
-under-detect at 100\% and 16.7\%, EmuDetLib fails on both sides at 33.3\% and 0.0\%, and Lucas reaches 93.3\% on emulators but only 1.2\% 
-on genuine samples. The proposed framework is the only detector whose two bars both reach the top.
+Figure~\ref{fig:baselines} separates each baseline into a detection rate on the 60 emulated samples and an accuracy on the 80 genuine samples. Four 
+baselines (mofneko, framgia, ARAP\_lib, killcod3) over-classify: the first three flag every emulator yet classify no genuine sample correctly, and 
+framgia flags 83.3\% with the same outcome. Entidad and mamykin under-detect at 100\% and 16.7\%, EmuDetLib fails on both sides at 33.3\% and 
+0.0\%, and Lucas reaches 93.3\% on emulators but only 1.2\% on genuine samples. The proposed framework is the only detector whose two bars both reach the top.
 
 \begin{figure}[!htb]
     \centering
@@ -453,6 +446,14 @@ on genuine samples. The proposed framework is the only detector whose two bars b
     \caption{Emulator-detection versus real-device accuracy for the proposed framework and eight open-source baselines.}
     \label{fig:baselines}
 \end{figure}
+
+\subsection{Confounding Controls}
+The label correlates with the OS version and the vendor, so we repeat the evaluation on two matched subsets. Restricting the testbed to Android 10 and 12, 
+the only releases represented by both classes, leaves 50 samples (30 genuine, 20 emulated). All 50 are classified correctly, genuine scores stay in 
+$[6,10]$, and emulated scores stay in $[16,21]$, so the separation survives when the OS version is held fixed. Holding out one vendor at a time leaves 
+the remaining samples at 100.00\% in all five cases, and the held-out vendor is classified correctly in every fold. The SIM state is not a shortcut either, 
+because both classes contain devices with and without a card. Device age and data richness are not reported, because the released snapshots do not persist 
+the uptime and activity counters that the temporal layer consumes.
 
 \section{Discussion and Limitations}
 The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator, so no concealed capability is revealed. The per-sample artifacts accompany the released snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations rather than a new vulnerability class.
@@ -464,8 +465,8 @@ should rely on the calibrated fusion rather than the temporal verdict alone. Sec
 the reporting. LODO mitigates but does not remove this risk. A larger multi-session dataset would therefore strengthen the 99.29\% generalization 
 estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
-Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, 
-whose maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost, because CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, whose 
+maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost, because CPU, memory, and battery overhead are not measured. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 

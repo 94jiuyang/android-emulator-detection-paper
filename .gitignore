@@ -7,5 +7,6 @@ paper_en_before_revision/main_v17_cn.*
 *.out
 *.blg
 
-# 修改记录（仅本地留存）
+# 修改记录与审稿回应要点（仅本地留存）
 修改记录*.md
+审稿回应要点.md
