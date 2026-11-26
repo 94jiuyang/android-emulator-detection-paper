@@ -133,12 +133,13 @@ detection, CPU performance difference detection, and sensor data detection~\cite
 open-source projects available on GitHub~\cite{killcod3}, which encompass implementations reported in the literature as well as other efforts.
 \item Second, we propose a heuristic temporal detection method that scores the wear-and-tear traces of genuine usage. Instead of checking whether 
 user data exists, the method evaluates the temporal coherence of installation history, device uptime, and user activity traces.
-\item Third, we implement the comprehensive multidimensional feature detection framework, which incorporates all existing collected techniques 
-and the heuristic temporal detection method. We conducted extensive experiments on a diverse set of environments to demonstrate that the framework 
-achieves superior performance compared to existing baselines, providing a robust tool for the security community.
+\item Third, we implement the framework that incorporates the known techniques and the temporal scorer, and we evaluate it on a diverse set of 
+environments against eight open-source baselines.
 \item Fourth, we evaluate the framework on 140 samples from eight real devices and six emulators. For each emulator product, we report the device 
 model that it spoofs and the artifact that still reveals it.
 \end{itemize}
+
+The individual checks are drawn from prior work and open-source implementations, so the contributions of this paper are their composition under a unified data model, the calibrated aggregation, and the temporal scorer. We do not claim any single check as new.
 
 \begin{figure*}[t]
     \centering
@@ -160,8 +161,8 @@ System-layer detection matches build properties, emulator-specific files (e.g., 
 Hardware-layer detection exploits unaligned-memory behavior, context-switch latency, and CPU or sensor anomalies~\cite{Willems2012DownTT,Raffetseder,Martignoni,Song,Lin,Sahin,petsas}. This category remains robust although device diversity constrains it, and countermeasures such as InviSeal~\cite{kumar2022inviseal} mask its traces. Instruction-level deviations have also been located automatically~\cite{jiang2021automaticallylocatingarminstructions}. Learning-based detectors combine such features~\cite{Dongni,Alejandro}, and CAED deploys VAE-GAN architectures to synthesise training data and mitigate dataset drift~\cite{yan2025caed}, although interpretability and retraining overhead remain obstacles. Our hardware layer keeps the direct measurements and fuses them with the other layers.
 
 Kondracki et al.~\cite{kondracki2022droid} observed that the temporal distribution of user data, rather than its presence, distinguishes real 
-devices from sandboxes, and our temporal layer builds on that observation. Section~IV quantifies both its standalone value and the false alarms 
-it produces on low-activity genuine devices.
+devices from sandboxes. Our temporal layer turns that observation into a scored indicator with explicit weights and a fixed threshold, which the 
+original work does not provide. Section~IV quantifies both its standalone value and the false alarms it produces on low-activity genuine devices.
 
 \section{Framework Design}
 
