@@ -66,7 +66,7 @@ of the execution environment. The capability plays a crucial role in security ap
 analysis and security vetting. Existing approaches often rely on static indicators or isolated features, without 
 comprehensively examining multiple dimensions. Consequently, commercial emulators can evade detection by customizing 
 individual artifacts, which reduces detection accuracy and robustness. To address this challenge, we first collect 
-features from the application, system, and hardware layers to establish broad environmental coverage. Then we apply 
+features from the application, system, hardware, and temporal layers to establish broad environmental coverage. Then we apply 
 the corresponding detection methods to the collected data, enabling systematic analysis of environmental characteristics across the selected dimensions. 
 Finally, we integrate the outputs of all detectors through a unified decision-making layer to produce a comprehensive 
 emulator-identification result. Experimental evaluation across mainstream emulators demonstrates that the framework achieves 
@@ -162,7 +162,7 @@ verdict. The modules communicate only through the data model and the unified res
 It reads heterogeneous device information through several providers, checks the runtime permissions proactively, and falls back to 
 permission-independent indicators whenever the system or the user withholds a permission. Missing permissions are recorded as flags for 
 downstream analysis. The application declares eighteen Android permissions for telephony, contacts, SMS, call logs, storage, location, Bluetooth, 
-and network state. Twelve of them are runtime-dangerous, and the collector requests ten of them at launch.
+and network state. Twelve of them are runtime-dangerous, and the collector requests nine of them at launch on Android 13 and later, and seven on earlier releases.
 
 The unified model defines a generic \texttt{DetectionData} interface whose base implementation, \texttt{BaseDetectionData}, carries timestamps 
 and data-source identifiers with serialization routines, and four subclasses hold the layer-specific properties. Collection proceeds in four stages: 
@@ -176,7 +176,7 @@ and interaction characteristics. The \textit{system-layer plugin} runs 17 method
 identifiers, network configuration, hook frameworks, and timing behavior. The \textit{hardware-layer plugin} runs 11 methods over unaligned 
 memory access (JNI), sensors, power state, CPU/GPU characteristics, and performance counters. Each layer aggregates its method verdicts under a 
 per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq 6$ of 11. These rules are not detectors, and the main verdict never queries them, because no single layer classifies both populations (Section~\ref{sec:eval}). They exist so that the ablation can attribute an error to a layer, and their values follow each layer's share of indicators, from the most permissive ratio for the application layer, whose indicators fire on genuine devices, to the strictest for the hardware layer.
-The \textit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from zero and applies five rules: 4 for a burst install with 80\% of applications inside ten minutes, 3 when that share spans under one hour, 2 for future or duplicated timestamps, 2 for more than seven days of uptime with almost no data, 2 for a fresh image with under twenty applications, and $-3$ when a device booted within a day already carries over fifty items. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
+The \textit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from zero and applies five rules: 4 for a burst install with 80\% of applications inside ten minutes, 3 when that share spans under one hour, 2 for future or duplicated timestamps, 2 for more than seven days of uptime with almost no data, 2 for a fresh image with under twenty applications, and $-3$ when a device booted within a day already carries over fifty items. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The archived snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
 
 Table~\ref{tab:indicators} lists the 36 indicators that enter the decision.
 
@@ -219,7 +219,7 @@ The aggregation is unweighted by design, because no labelled data was reserved t
 auditable. Section~\ref{sec:threshold} shows that this choice already separates the two classes with a gap of two points, so a weighted variant would 
 not change the operating point here.
 
-The three entry points differ in what they report. Comprehensive detection runs the plugins sequentially and returns the global count with the per-layer breakdown, and every entry point returns the same result object, which records the layers executed, the plugin results, the latency, and the final flag.
+The three entry points differ in what they compute. Comprehensive detection runs the plugins sequentially and returns the global count with the per-layer breakdown, and every entry point returns the same result object, which records the layers executed, the plugin results, the latency, and the final flag.
 
 Missing permissions and runtime exceptions are reported as first-class results. A plugin that cannot execute returns an insufficient-permission 
 result with the withheld permissions, and a plugin that raises an exception returns an error result with the message. Both fold into the unified output.
@@ -279,7 +279,7 @@ present the Samsung string SM-G9550. We separated those two products by artifact
 with the emulator. The spoofing is not always internally consistent, because LDPlayer reports a Xiaomi product name while its build fingerprint carries a Samsung prefix. Such inconsistencies are exploitable signals in their own right.
 
 We collected 152 snapshots (10--18 per target) and retained the last 10 per target, yielding 140 samples (80 genuine, 60 emulated) over the 
-36 indicators. The ten snapshots of a target are taken within one session at intervals of 23 to 509 seconds (median 71), and each interval bounds 
+36 indicators. The ten snapshots of a target are taken in quick succession, with a median interval of 37 seconds, and each interval bounds
 the runtime of a full comprehensive detection from above. Consequently, the snapshots measure 
 detector stability rather than independent repetitions, and all cross-validated results are grouped by device. We compare against eight baselines executed on the same dataset under their official configurations. Six are open-source GitHub 
 detectors obtained at the commits listed in their references (Lucas, Entidad, mofneko, framgia, killcod3, mamykin~\cite{Lucas,entidad,mofneko,framgia,
@@ -297,7 +297,7 @@ At threshold 14, four emulator samples escape detection (recall 93.33\%). Genuin
 at 13, the midpoint of the gap, so that the margin is symmetric in both directions. At this operating point, precision and recall both reach 100\%. 
 The choice consequently rests on margin symmetry rather than on conservatism.
 
-The per-layer rules and the temporal constants are also fixed on this dataset, but they do not enter the main verdict. The decision sums the raw indicator counts across the 36 checks and applies the single global threshold, whereas the per-layer rules only produce the layer verdicts used in the ablation of Section~\ref{sec:eval}. Substituting the temporal constant with a stricter value of 5 leaves accuracy unchanged at 100.00\%, and omitting the temporal indicator entirely drops it to 97.14\%. The main result therefore depends on one calibrated parameter rather than on the full set of constants.
+The per-layer rules and the temporal constants are also fixed on this dataset, but they do not enter the main verdict. The decision sums the raw indicator counts across the 36 checks and applies the single global threshold, whereas the per-layer rules only produce the layer verdicts used in the ablation of Section~\ref{sec:eval}. Requiring a temporal score of at least five leaves accuracy unchanged at 100.00\%, and omitting the temporal indicator entirely drops it to 97.14\%. The main result therefore depends on one calibrated parameter rather than on the full set of constants.
 
 \begin{table}[t]
 \centering
@@ -423,7 +423,7 @@ Although Cardoso et al. found that heavily modified products such as Nox were ra
 \subsection{Comparison with Open-Source Baselines}
 
 Figure~\ref{fig:baselines} separates each baseline into a detection rate on the 60 emulated samples and an accuracy on the 80 genuine samples. Four 
-baselines (mofneko, framgia, ARAP\_lib, killcod3) over-classify: the first three flag every emulator yet classify no genuine sample correctly, and 
+baselines (mofneko, ARAP\_lib, killcod3, framgia) over-classify: the first three flag every emulator yet classify no genuine sample correctly, and 
 framgia flags 83.3\% with the same outcome. Entidad and mamykin under-detect at 100\% and 16.7\%, EmuDetLib fails on both sides at 33.3\% and 
 0.0\%, and Lucas reaches 93.3\% on emulators but only 1.2\% on genuine samples. The proposed framework is the only detector whose two bars both reach the top.
 
@@ -442,7 +442,7 @@ classified correctly in every fold. The SIM state is not a shortcut either, beca
 because the snapshots do not persist the counters the temporal layer consumes.
 
 \section{Discussion and Limitations}
-The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator. The per-sample artifacts accompany the released snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations.
+The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator. The per-sample artifacts accompany the archived snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations.
 
 The testbed spans Android 7.1.2 to 16, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
 
@@ -450,8 +450,8 @@ Five limitations bound our claims. First, the temporal layer degrades on low-act
 should rely on the calibrated fusion rather than the temporal verdict alone. The layer also shares the weakness of the application layer, in that an adversary who fabricates timestamps along with the data defeats it. Table~\ref{tab:layers} quantifies the consequence: forcing the temporal indicator to zero lowers accuracy from 100.00\% to 97.14\%. Second, the threshold is calibrated on the same 140 samples that serve 
 the reporting, and LODO mitigates but does not remove this risk. Third, adversarial coverage remains passive, because none of the products was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
-Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, whose 
-maximum score falls below the calibrated threshold. The hardware layer matters most in this fallback, because it requires no permission, even though it never decides a sample alone and separates the two populations least sharply. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+Android privacy models restrict access to contacts, SMS, and call logs, so denying phone-state access leaves only the 11 hardware indicators, whose
+maximum score stays below the threshold. The hardware layer matters most in this fallback, because it requires no permission, even though it never decides a sample alone and separates the two populations least sharply. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
