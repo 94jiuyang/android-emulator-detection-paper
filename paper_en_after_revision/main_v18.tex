@@ -85,13 +85,8 @@ recognizes an emulator, the malware can feign benign behavior until it confirms 
 Because environment-aware evasion turns the analyst's own tool into a blind spot, emulator detection has become a standard component of 
 security vetting~\cite{Costamagna,Gajrani}.
 
-In real-world scenarios, security analysts commonly employ Android emulators to analyze unknown applications and identify malicious code by 
-observing network requests, file operations, and permission requests. As shown in Fig.~\ref{fig:scene}, however, some applications are designed 
-not to operate in virtual environments. The figure depicts the analysis pipeline: an analyst inspects suspicious applications by running them 
-on a host machine that runs one or more virtual devices, and each virtual device becomes a detection target whose verdict decides whether the 
-analysis continues. For example, a banking application may detect emulator execution and consequently refuse critical operations or terminate. 
-The same environmental check creates a critical security problem when malware uses the check to evade analysis. By suppressing malicious behavior 
-during emulator-based inspection, malware can pass security vetting and subsequently enter the software market.
+In real-world scenarios, security analysts commonly employ Android emulators to analyze unknown applications by observing runtime behavior. As shown in Fig.~\ref{fig:scene}, however, some applications are designed 
+not to operate in virtual environments. An analyst inspects suspicious applications on a host machine that runs one or more virtual devices, and each virtual device becomes a detection target whose verdict decides whether the analysis continues. For example, a banking application may detect emulator execution and refuse critical operations or terminate. Malware reuses the same check, because suppressing malicious behavior during emulator-based inspection lets it pass security vetting and enter the software market.
 
 \begin{figure}[!htb]
     \centering
@@ -121,7 +116,7 @@ detection~\cite{Costamagna,elsersy2022rise,kondracki2022droid,Alzaylaee_2017,Gaj
 property detection, file and path detection, and permission-independent (PI) detection~\cite{Dewen,Kumar2012,Heid2024HaventWM,Vidas,yan2025caed,
 kondracki2022droid,Alzaylaee_2017,Lin,Cardoso2022ComparativeSO}. The hardware-layer techniques mainly involve CPU instruction-execution discrepancy 
 detection, CPU performance difference detection, and sensor data detection~\cite{kumar2022inviseal,Willems2012DownTT}. In addition, we analyze 
-open-source projects available on GitHub~\cite{killcod3}, which encompass implementations reported in the literature as well as other efforts.
+open-source projects on GitHub~\cite{killcod3}.
 \item Second, we propose a heuristic temporal detection method that scores the wear-and-tear traces of genuine usage. Instead of checking whether 
 user data exists, the method evaluates the temporal coherence of installation history, device uptime, and user activity traces.
 \item Third, we implement the framework that incorporates the known techniques and the temporal scorer, and we evaluate it on a diverse set of 
@@ -140,7 +135,7 @@ The individual checks are drawn from prior work and open-source implementations,
 \end{figure*}
 
 \section{Background and Related Work}
-An Android emulator reproduces the Android mobile system on non-Android platforms by combining the operating system with virtualization technology. 
+An Android emulator reproduces the Android system on non-Android platforms through virtualization. 
 Developers apply it across Android versions and hardware configurations, whereas analysts execute unknown applications in an instrumented setting. Because applications can inspect their execution environment, an application may infer whether it 
 runs on a virtualized device. Financial and copyright-protection applications rely on that inference to prevent reverse engineering, whereas malware 
 relies on it to withhold its payload during analysis.
@@ -180,8 +175,7 @@ count, evidence map). The \textit{application-layer plugin} runs 7 methods cover
 and interaction characteristics. The \textit{system-layer plugin} runs 17 methods over build properties, files and paths, processes, telephony 
 identifiers, network configuration, hook frameworks, and timing behavior. The \textit{hardware-layer plugin} runs 11 methods over unaligned 
 memory access (JNI), sensors, power state, CPU/GPU characteristics, and performance counters. Each layer aggregates its method verdicts under a 
-per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq 6$ of 11. These layer verdicts drive the per-layer analysis of Section~\ref{sec:eval} and are not used by the main verdict. Their values follow each layer's 
-share of indicators, from the most permissive ratio for the application layer to the strictest for the hardware layer.
+per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq 6$ of 11. These rules are not detectors, and the main verdict never queries them, because no single layer classifies both populations (Section~\ref{sec:eval}). They exist so that the ablation can attribute an error to a layer, and their values follow each layer's share of indicators, from the most permissive ratio for the application layer, whose indicators fire on genuine devices, to the strictest for the hardware layer.
 The \textit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from zero and applies five rules: 4 for a burst install with 80\% of applications inside ten minutes, 3 when that share spans under one hour, 2 for future or duplicated timestamps, 2 for more than seven days of uptime with almost no data, 2 for a fresh image with under twenty applications, and $-3$ when a device booted within a day already carries over fifty items. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
 
 Table~\ref{tab:indicators} lists the 36 indicators that enter the decision.
@@ -384,10 +378,7 @@ system               & 57.14  & 83.57  & 7  \\
 \end{tabular}
 \end{table}
 
-The upper block reports each layer used alone, and no single layer suffices: the application layer gains full recall at the cost of 50 false positives,
-the system layer misclassifies eleven genuine samples, the hardware layer misses over half of the emulated samples, and the temporal layer fires on ten
-snapshots of a single low-activity backup phone. A disjunction over the three non-temporal verdicts offers no remedy (63.57\%), because it propagates the
-application layer's false positives.
+The upper block reports each layer used alone, and no single layer suffices: the application layer flags 110 samples, 50 of them genuine, the system layer misclassifies eleven genuine samples, the hardware layer misses 32 of the 60 emulated samples, and the temporal layer fires on ten snapshots of a single low-activity backup phone. A disjunction over the three non-temporal verdicts offers no remedy (63.57\%), because it propagates the application layer's false positives. The multi-dimensional claim therefore rests on redundancy: every emulated sample satisfies at least two rules and 28 satisfy all four, while the application and temporal layers each supply four verdicts that no other layer supplies. Because 34 genuine samples also satisfy two rules, agreement is necessary rather than sufficient, which is why the decision sums counts instead of voting.
 
 The lower block separates layer value from the threshold choice. Fixing the threshold after a removal makes the remaining counts fall as a whole, which is why
 removing the hardware indicators appears to cost 35.71 points. Re-tuning on the reduced set removes that artefact: four of the five configurations still
@@ -457,10 +448,10 @@ The testbed spans Android 7.1.2 to 16, but each device was measured once, so the
 
 Five limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
 should rely on the calibrated fusion rather than the temporal verdict alone. The layer also shares the weakness of the application layer, in that an adversary who fabricates timestamps along with the data defeats it. Table~\ref{tab:layers} quantifies the consequence: forcing the temporal indicator to zero lowers accuracy from 100.00\% to 97.14\%. Second, the threshold is calibrated on the same 140 samples that serve 
-the reporting, and LODO mitigates but does not remove this risk. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
+the reporting, and LODO mitigates but does not remove this risk. Third, adversarial coverage remains passive, because none of the products was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, whose 
-maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
+maximum score falls below the calibrated threshold. The hardware layer matters most in this fallback, because it requires no permission, even though it never decides a sample alone and separates the two populations least sharply. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
 
 \section{Conclusion}
 We presented a multi-dimensional feature detection framework that fuses 36 indicators from three classical layers and a temporal wear-and-tear 
