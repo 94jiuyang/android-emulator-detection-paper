@@ -101,19 +101,11 @@ during emulator-based inspection, malware can pass security vetting and subseque
     \label{fig:scene}
 \end{figure}
 
-The central problem addressed in the study is how to identify Android virtual environments systematically and comprehensively, enabling 
-security analysts to determine whether malware has compromised the analysis setting and to adjust analysis strategies accordingly. A practical 
-solution requires more than an isolated detection trick. It must provide a multidimensional, extensible, and quantifiable framework that 
-approximates the logic used by real malware. Such a framework can reveal simulation flaws in current emulators, support targeted environment 
-improvement, and directly expose environment-aware evasion behavior.
+The central problem is how to identify Android virtual environments systematically, so that analysts can determine whether malware has compromised the analysis setting and adjust their strategies. A practical solution requires more than an isolated detection trick. It must be multidimensional, extensible, and quantifiable, so that it reveals simulation flaws and exposes environment-aware evasion.
 
 To address the challenge, we propose a comprehensive multidimensional feature-detection framework for Android emulator identification. The 
 framework contains a data-collection tier, a detection-analysis tier, and a decision-making tier. The detection-analysis tier covers four 
-dimensions: application layer, system layer, hardware layer, and a heuristic temporal wear-and-tear dimension. Prior work by Brian Kondracki 
-et al.~\cite{kondracki2022droid} indicates that factors distinguishing real devices from sandboxes mainly fall into three categories. Building on 
-that observation, the proposed method goes beyond checking artifact presence, such as the number of contacts or SMS messages. Instead, the method 
-analyzes the temporal distribution of user data, because activity timestamps on real devices tend to exhibit natural distributions and logical 
-relationships, whereas emulator-generated data often lacks temporal coherence.
+dimensions: application layer, system layer, hardware layer, and a heuristic temporal wear-and-tear dimension. Prior work~\cite{kondracki2022droid} shows that the temporal distribution of user data separates real devices from sandboxes. The proposed method therefore goes beyond artifact presence, such as the number of contacts, and analyzes that distribution, because real devices record natural timestamps whereas emulator data lacks temporal coherence.
 
 We constructed a dataset of six mainstream emulators (AVD, BlueStacks, Nox, MuMu, LDPlayer, MEmu) and eight genuine devices, with baselines from 
 open-source GitHub projects and published implementations. The framework achieves 100.00\% overall accuracy, 100.00\% precision, and 100.00\% 
@@ -153,7 +145,7 @@ Developers apply it across Android versions and hardware configurations, whereas
 runs on a virtualized device. Financial and copyright-protection applications rely on that inference to prevent reverse engineering, whereas malware 
 relies on it to withhold its payload during analysis.
 
-Emulator detection techniques fall into three classes. Application-layer detection inspects user data artifacts (contacts, SMS, call logs), usage-profile fingerprints, and automated-interaction characteristics~\cite{Costamagna,Alzaylaee_2017,elsersy2022rise}. These checks assume that user data is absent or sparse, so an adversary that injects real user data defeats them. Our application layer therefore treats these checks as one evidence source rather than as a standalone verdict.
+Emulator detection techniques fall into three classes. Application-layer detection inspects user data artifacts (contacts, SMS, call logs), usage-profile fingerprints, and automated-interaction characteristics~\cite{Costamagna,Alzaylaee_2017,elsersy2022rise}. These checks assume that user data is absent or sparse, so an adversary that injects real user data defeats them. Our application layer therefore treats these checks as one evidence source rather than as a standalone verdict. The same injection defeats the temporal layer when the timestamps are fabricated together with the data, which is the aged-sandbox model of Kondracki et al.~\cite{kondracki2022droid}.
 
 System-layer detection matches build properties, emulator-specific files (e.g., \texttt{/dev/qemud}, \texttt{goldfish}), process names, and permission-independent properties~\cite{Dewen,Kumar2012,Heid2024HaventWM,yan2025caed,Cardoso2022ComparativeSO,ChowAntiAE}. Such checks are brittle because properties are easily tampered with: Morpheus~\cite{Jing2014} generates the artifacts automatically, and PIEDChecker~\cite{Yan2026} reduces the permission dependence but still relies on property matching. Our system layer combines property evidence with file, process, and telephony evidence.
 
@@ -192,8 +184,7 @@ per-layer rule: application $\geq 1$ of 7, system $\geq 5$ of 17, hardware $\geq
 share of indicators, from the most permissive ratio for the application layer to the strictest for the hardware layer.
 The \textit{temporal plugin} inspects the coherence of usage history across installation timestamps, device uptime, and user activity traces (photos, SMS, call logs). It starts from zero and applies five rules: 4 for a burst install with 80\% of applications inside ten minutes, 3 when that share spans under one hour, 2 for future or duplicated timestamps, 2 for more than seven days of uptime with almost no data, 2 for a fresh image with under twenty applications, and $-3$ when a device booted within a day already carries over fifty items. The temporal indicator counts as positive when the score exceeds zero, the lowest emulation-associated level. In the evaluated snapshots the score takes four values, $-3$, $0$, $2$, and $5$, whereas the weights above can in principle produce other sums. The released snapshots record the final risk score and the layer verdict. The raw timestamps and activity counts that produced the score are not persisted in those snapshots.
 
-Table~
-ef{tab:indicators} lists the 36 indicators that enter the decision.
+Table~\ref{tab:indicators} lists the 36 indicators that enter the decision.
 
 \begin{table}[!htb]
 \centering
@@ -234,8 +225,7 @@ The aggregation is unweighted by design, because no labelled data was reserved t
 auditable. Section~\ref{sec:threshold} shows that this choice already separates the two classes with a gap of two points, so a weighted variant would 
 not change the operating point here.
 
-The three entry points differ in what they report. Comprehensive detection runs the plugins sequentially across all four layers and returns the global 
-count together with the per-layer breakdown. Every entry point returns the same result object, which records the layers executed, the plugin results, the latency, and the final flag.
+The three entry points differ in what they report. Comprehensive detection runs the plugins sequentially and returns the global count with the per-layer breakdown, and every entry point returns the same result object, which records the layers executed, the plugin results, the latency, and the final flag.
 
 Missing permissions and runtime exceptions are reported as first-class results. A plugin that cannot execute returns an insufficient-permission 
 result with the withheld permissions, and a plugin that raises an exception returns an error result with the message. Both fold into the unified output.
@@ -292,9 +282,7 @@ LDPlayer   & SM-G9650 (star2qltechn) & 9     & \texttt{com.\-android.\-coreservi
 Tables~\ref{tab:devices} and~\ref{tab:emulators} detail the testbed. The physical devices span five vendors (Huawei, Honor, vivo, Xiaomi, and realme), four tiers, and both SIM states, and they run Android 10 to 16 with no root access. 
 The virtual environments run Android 7.1.2 to 12. The six products report five distinct model strings, because Nox and BlueStacks both 
 present the Samsung string SM-G9550. We separated those two products by artifacts that survive the spoofing, such as installer packages shipped 
-with the emulator. The spoofing is not always 
-internally consistent. For example, LDPlayer reports a Xiaomi product name although its build fingerprint 
-carries a Samsung prefix. Such inconsistencies therefore constitute exploitable signals in their own right.
+with the emulator. The spoofing is not always internally consistent, because LDPlayer reports a Xiaomi product name while its build fingerprint carries a Samsung prefix. Such inconsistencies are exploitable signals in their own right.
 
 We collected 152 snapshots (10--18 per target) and retained the last 10 per target, yielding 140 samples (80 genuine, 60 emulated) over the 
 36 indicators. The ten snapshots of a target are taken within one session at intervals of 23 to 509 seconds (median 71), and each interval bounds 
@@ -304,8 +292,7 @@ detectors obtained at the commits listed in their references (Lucas, Entidad, mo
 killcod3,mamykin}). The remaining two, ARAP\_lib and EmuDetLib, are reproductions of the methods published in~\cite{Dewen} and~\cite{Kumar} that 
 we implemented because no maintained public implementation was available.
 
-We report three standard metrics. Accuracy is the share of samples classified correctly. Precision is the share of true emulator verdicts 
-among all samples flagged as emulators. Recall is the share of emulators that the framework identifies.
+We report accuracy, precision, and recall, where precision is the share of true emulator verdicts among all flagged samples.
 
 \subsection{Threshold Calibration}
 \label{sec:threshold}
@@ -351,10 +338,7 @@ indicates a boundary case of score calibration rather than memorization. LODO re
 
 The sample size limits the precision of these estimates. A Wilson score interval places the 95\% confidence bounds of the 140/140 result 
 at 97.33\% and 100.00\%, and those of the 139/140 cross-validated result at 96.07\% and 99.87\%. The recall of 60/60 therefore carries a 
-lower bound of 93.98\%, and the specificity of 80/80 a lower bound of 95.42\%. These intervals follow from the 140 samples alone, so a 
-larger testbed would narrow them. Because the snapshots of one target are not independent, the effective sample size is smaller than 140. Treated as 14 environments, the 14/14 result carries a 95\% Wilson interval of 78.5\% to 100.00\%. The 100.00\% figure is therefore an in-sample result, and the environment-level interval is the relevant bound for a new environment.
-
-With the threshold fixed at 13, we now report the outcome at this operating point.
+lower bound of 93.98\%, and the specificity of 80/80 a lower bound of 95.42\%. Because the snapshots of one target are not independent, the effective sample size is smaller than 140. Treated as 14 environments, the 14/14 result carries a 95\% Wilson interval of 78.5\% to 100.00\%. The 100.00\% figure is therefore an in-sample result, and the environment-level interval is the relevant bound for a new environment.
 
 \begin{figure}[!htb]
     \centering
@@ -409,7 +393,7 @@ The lower block separates layer value from the threshold choice. Fixing the thre
 removing the hardware indicators appears to cost 35.71 points. Re-tuning on the reduced set removes that artefact: four of the five configurations still
 separate the classes, and only the system layer is indispensable, with its removal collapsing the score gap from 1 to $-3$. The gain therefore stems from
 aggregation rather than from any individual feature. No sample is detected by the hardware layer alone (Figure~\ref{fig:cooccurrence}), yet its points keep
-the hardware-removed configuration clear of the re-tuned boundary.
+the hardware-removed configuration clear of the re-tuned boundary. A temporal-aware adversary faces the same bound, because 56 of the 60 emulated samples remain above the threshold without the temporal indicator.
 
 \begin{figure}[!htb]
     \centering
@@ -469,12 +453,11 @@ because the snapshots do not persist the counters the temporal layer consumes.
 \section{Discussion and Limitations}
 The artifacts in Table~\ref{tab:emulators} and the margins in Figure~\ref{fig:score_range} can serve both sides of the detection contest. The paper discloses detection methods rather than evasion techniques, and these identifiers are visible to any application inside the emulator. The per-sample artifacts accompany the released snapshots. We performed no coordinated disclosure with vendors, because these findings describe default configurations.
 
-The testbed spans Android 7.1.2 to 16 and five vendor ROMs, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
+The testbed spans Android 7.1.2 to 16, but each device was measured once, so the evaluation does not track how checks evolve across OS updates or ROM revisions.
 
 Five limitations bound our claims. First, the temporal layer degrades on low-activity genuine devices, so deployments on newly provisioned devices 
-should rely on the calibrated fusion rather than the temporal verdict alone. Second, the threshold is calibrated on the same 140 samples that serve 
-the reporting. LODO mitigates but does not remove this risk. A larger multi-session dataset would therefore strengthen the 99.29\% generalization 
-estimate. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
+should rely on the calibrated fusion rather than the temporal verdict alone. The layer also shares the weakness of the application layer, in that an adversary who fabricates timestamps along with the data defeats it. Table~\ref{tab:layers} quantifies the consequence: forcing the temporal indicator to zero lowers accuracy from 100.00\% to 97.14\%. Second, the threshold is calibrated on the same 140 samples that serve 
+the reporting, and LODO mitigates but does not remove this risk. Third, adversarial coverage remains passive. The products spoof artifacts by default, but none of them was deliberately hardened against 
 our heuristics. The per-product margins quantify the headroom that remains. Fourth, the framework depends on comprehensive device information, yet 
 Android privacy models restrict access to contacts, SMS, and call logs. Denying phone-state access leaves only the 11 hardware indicators, whose 
 maximum score falls below the calibrated threshold. Fifth, the evaluation reports accuracy but not runtime cost. The framework source and the 152 per-sample snapshots are archived in a private repository and are made available to reviewers on request.
